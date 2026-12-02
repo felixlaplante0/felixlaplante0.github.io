@@ -443,3 +443,8 @@ td:first-child {
   border-radius: 4px;
   overflow: hidden;
 }
+
+.map-pin {
+  background: none;
+  border: 0;
+}
