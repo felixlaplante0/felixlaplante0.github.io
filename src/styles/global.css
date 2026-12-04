@@ -449,7 +449,7 @@ td:first-child {
   border: 0;
 }
 
-/* Astro's inline no-animation style is blocked by the CSP, so disable view transitions here. */
+/* Disable page transition animations here: Astro's transition:animate relies on an inline style that the CSP blocks. */
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
