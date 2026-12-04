@@ -13,6 +13,19 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [mdx(), icon(), sitemap()],
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://tile.openstreetmap.org",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+    },
+  },
   fonts: [
     font("Source Sans 3", "--font-body", { weights: [400, 600], styles: ["normal", "italic"], fallbacks: ["system-ui", "sans-serif"] }),
     font("DM Sans", "--font-heading", { weights: [700], styles: ["normal"], fallbacks: ["system-ui", "sans-serif"] }),
