@@ -1,24 +1,11 @@
 import { gsap } from "gsap";
 
-async function init() {
-  const img = document.querySelector(".mascot img");
-  if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let svg;
-  try {
-    const response = await fetch(img.src);
-    if (!response.ok) return;
-    svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
-  } catch {
-    return;
-  }
-  if (svg.localName !== "svg") return;
-  gsap.context((ctx) => animateMascot(svg, img, ctx));
+const svg = document.querySelector(".mascot svg");
+if (svg && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  gsap.context((ctx) => animateMascot(svg, ctx));
 }
 
-init();
-
-function animateMascot(svg, img, ctx) {
+function animateMascot(svg, ctx) {
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => svg.querySelector(`#${id}`);
   const el = (tag, attrs = {}) => {
@@ -36,9 +23,6 @@ function animateMascot(svg, img, ctx) {
 
   svg.removeAttribute("width");
   svg.removeAttribute("height");
-  svg.classList.add("mascot-svg");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", img.alt || "Zucchini mascot");
 
   // Each part's outline (#outline-<part>) moves into the part's group.
   const parts = {
@@ -139,8 +123,6 @@ function animateMascot(svg, img, ctx) {
   svg.style.overflow = "visible";
   svg.style.userSelect = svg.style.webkitUserSelect = "none";
   for (const layer of [zzz, sweat, bang]) layer.style.pointerEvents = "none";
-
-  img.replaceWith(svg);
 
   gsap.set(armL, { svgOrigin: "128 525" });
   gsap.set(armR, { svgOrigin: "420 520" });

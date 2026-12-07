@@ -2,9 +2,12 @@
 import { Font, fontData } from "astro:assets";
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
 import { Icon } from "astro-icon/components";
+import logo from "../../public/assets/logo.svg?raw";
 import { pages, socials, title as site } from "../site";
 import "../styles/global.css";
 
+// Embedded in the page so the header never waits for a download.
+const logoSrc = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 const { title } = Astro.props.frontmatter;
 const locale = Astro.currentLocale === "fr" ? "fr" : "en";
 const otherLocale = locale === "fr" ? "en" : "fr";
@@ -21,7 +24,6 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title === site ? site : `${title} – ${site}`}</title>
     <link rel="icon" href="/assets/logo.svg" />
-    <link rel="preload" href="/assets/logo.svg" as="image" />
     <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />
     <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl("en", path)} />
     <link rel="alternate" hreflang="fr" href={getAbsoluteLocaleUrl("fr", path)} />
@@ -62,7 +64,7 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
     <header>
       <nav>
         <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="bi:list" /></button>
-        <a href={getRelativeLocaleUrl(locale)} class="logo"><img src="/assets/logo.svg" alt={site} width="27" height="44" decoding="sync" /></a>
+        <a href={getRelativeLocaleUrl(locale)} class="logo"><img src={logoSrc} alt={site} width="27" height="44" decoding="sync" /></a>
         <div id="menu">
           <ul class="pages">
             {pages.map((page) => {
