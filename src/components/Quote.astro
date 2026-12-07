@@ -1,5 +1,4 @@
 ---
-import { Font } from "astro:assets";
 
 interface Props {
   translation?: string;
@@ -8,8 +7,6 @@ interface Props {
 
 const { translation, author } = Astro.props;
 ---
-
-<Font cssVariable="--font-serif" />
 
 <blockquote class="quote">
   <p lang="fr"><em><slot /></em></p>

@@ -1,30 +1,24 @@
 import { gsap } from "gsap";
 
-document.addEventListener("astro:page-load", async () => {
+async function init() {
   const img = document.querySelector(".mascot img");
   if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const ac = new AbortController();
-  const { signal } = ac;
-  let animations;
-  document.addEventListener("astro:before-swap", () => {
-    ac.abort();
-    animations?.revert();
-  }, { once: true });
-
   let svg;
   try {
-    const response = await fetch(img.src, { signal });
+    const response = await fetch(img.src);
     if (!response.ok) return;
     svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
   } catch {
     return;
   }
-  if (signal.aborted || !img.isConnected || svg.localName !== "svg") return;
-  animations = gsap.context((ctx) => animateMascot(svg, img, signal, ctx));
-});
+  if (svg.localName !== "svg") return;
+  gsap.context((ctx) => animateMascot(svg, img, ctx));
+}
 
-function animateMascot(svg, img, signal, ctx) {
+init();
+
+function animateMascot(svg, img, ctx) {
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => svg.querySelector(`#${id}`);
   const el = (tag, attrs = {}) => {
@@ -414,27 +408,26 @@ function animateMascot(svg, img, signal, ctx) {
   const SLEEP_AFTER = 6000;
   const nap = () => { clearTimeout(timer); timer = setTimeout(fallAsleep, SLEEP_AFTER); };
 
-  window.addEventListener("pointermove", ctx.add(null, (e) => { follow(e); nap(); }), { passive: true, signal });
-  window.addEventListener("keydown", ctx.add(null, () => { wake(); nap(); }), { signal });
-  svg.addEventListener("pointerenter", ctx.add(null, () => { wake(); nap(); }), { signal });
+  window.addEventListener("pointermove", ctx.add(null, (e) => { follow(e); nap(); }), { passive: true });
+  window.addEventListener("keydown", ctx.add(null, () => { wake(); nap(); }));
+  svg.addEventListener("pointerenter", ctx.add(null, () => { wake(); nap(); }));
   svg.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     rubbing = { x: e.clientX, y: e.clientY, t: e.timeStamp, energy: 0 };
     petted = false;
-  }, { signal });
-  svg.addEventListener("pointermove", ctx.add(null, rub), { signal });
+  });
+  svg.addEventListener("pointermove", ctx.add(null, rub));
   const release = () => { rubbing = null; endLove(); };
-  window.addEventListener("pointerup", ctx.add(null, release), { signal });
-  window.addEventListener("pointercancel", ctx.add(null, release), { signal });
+  window.addEventListener("pointerup", ctx.add(null, release));
+  window.addEventListener("pointercancel", ctx.add(null, release));
   svg.style.touchAction = "none";
   svg.addEventListener("click", ctx.add(null, () => {
     nap();
     if (petted) petted = false;
     else if (state === "sleep") wake();
     else press();
-  }), { signal });
+  }));
   svg.style.cursor = "pointer";
   svg.style.webkitTapHighlightColor = "transparent";
   nap();
-  return () => { clearTimeout(timer); clearTimeout(loveTimer); };
 }

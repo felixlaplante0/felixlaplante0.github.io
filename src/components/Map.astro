@@ -22,15 +22,12 @@ const { lat, lng, zoom = 16, label } = Astro.props;
     iconAnchor: [12, 32],
   });
 
-  let activeMap: L.Map | undefined;
-
   function initMap() {
     const el = document.querySelector<HTMLElement>(".map[data-lat]");
-    if (!el || el.dataset.ready) return;
-    el.dataset.ready = "true";
+    if (!el) return;
 
     const center: [number, number] = [Number(el.dataset.lat), Number(el.dataset.lng)];
-    activeMap = L.map(el, {
+    const map = L.map(el, {
       center,
       zoom: Number(el.dataset.zoom ?? 16),
       minZoom: 10,
@@ -43,13 +40,9 @@ const { lat, lng, zoom = 16, label } = Astro.props;
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(activeMap);
-    L.marker(center, { icon: pin }).addTo(activeMap);
+    }).addTo(map);
+    L.marker(center, { icon: pin }).addTo(map);
   }
 
-  document.addEventListener("astro:page-load", initMap);
-  document.addEventListener("astro:before-swap", () => {
-    activeMap?.remove();
-    activeMap = undefined;
-  });
+  initMap();
 </script>

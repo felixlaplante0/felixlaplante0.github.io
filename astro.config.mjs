@@ -13,6 +13,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [mdx(), icon(), sitemap()],
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   security: {
     csp: {
       directives: [

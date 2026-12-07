@@ -1,7 +1,6 @@
 ---
-import { Font } from "astro:assets";
+import { Font, fontData } from "astro:assets";
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
-import { ClientRouter } from "astro:transitions";
 import { Icon } from "astro-icon/components";
 import { pages, socials, title as site } from "../site";
 import "../styles/global.css";
@@ -52,17 +51,14 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
         });
       })();
     </script>
-    <Font cssVariable="--font-body" preload={[{ weight: 400, style: "normal" }]} />
-    <Font cssVariable="--font-heading" />
-    <ClientRouter />
+    {/* Preload every font declared in astro.config.mjs. */}
+    {Object.keys(fontData).map((name) => <Font cssVariable={name as keyof typeof fontData} preload />)}
     <script is:inline>
-      const setTheme = (doc) => (doc.documentElement.dataset.theme = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-      setTheme(document);
-      document.addEventListener("astro:before-swap", (e) => setTheme(e.newDocument));
+      document.documentElement.dataset.theme = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     </script>
   </head>
   <body>
-    <header transition:persist>
+    <header>
       <nav>
         <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="bi:list" /></button>
         <a href={getRelativeLocaleUrl(locale)} class="logo"><img src="/assets/logo.svg" alt={site} /></a>
@@ -70,7 +66,7 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
           <ul class="pages">
             {pages.map((page) => {
               const href = page.asset ?? getRelativeLocaleUrl(locale, page.path);
-              return <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{page[locale]}</a></li>;
+              return <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined} data-astro-prefetch={page.asset ? "false" : undefined}>{page[locale]}</a></li>;
             })}
           </ul>
           <ul class="socials">
@@ -82,7 +78,7 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
         </div>
         <div class="site-settings">
           <a class="language" href={getRelativeLocaleUrl(otherLocale, path)} hreflang={otherLocale}
-            aria-label={languageLabel} title={languageLabel} data-astro-reload>
+            aria-label={languageLabel} title={languageLabel}>
             <Icon name="bi:globe2" />
             <span aria-hidden="true">{locale.toUpperCase()}</span>
           </a>
@@ -102,18 +98,6 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
       const toggle = document.querySelector(".menu-toggle")!;
       toggle.addEventListener("click", () => {
         toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
-      });
-
-      document.addEventListener("astro:page-load", () => {
-        toggle.setAttribute("aria-expanded", "false");
-        for (const a of document.querySelectorAll<HTMLAnchorElement>(".pages a")) {
-          if (a.pathname === location.pathname) a.setAttribute("aria-current", "page");
-          else a.removeAttribute("aria-current");
-        }
-        const locale = document.documentElement.lang;
-        const otherLocale = locale === "fr" ? "en" : "fr";
-        const alternate = document.querySelector<HTMLLinkElement>(`link[hreflang="${otherLocale}"]`)!;
-        document.querySelector<HTMLAnchorElement>(".language")!.href = new URL(alternate.href).pathname;
       });
 
       const root = document.documentElement;
