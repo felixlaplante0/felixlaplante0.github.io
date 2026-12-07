@@ -21,6 +21,7 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title === site ? site : `${title} – ${site}`}</title>
     <link rel="icon" href="/assets/logo.svg" />
+    <link rel="preload" href="/assets/logo.svg" as="image" />
     <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />
     <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl("en", path)} />
     <link rel="alternate" hreflang="fr" href={getAbsoluteLocaleUrl("fr", path)} />
@@ -61,7 +62,7 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
     <header>
       <nav>
         <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="bi:list" /></button>
-        <a href={getRelativeLocaleUrl(locale)} class="logo"><img src="/assets/logo.svg" alt={site} /></a>
+        <a href={getRelativeLocaleUrl(locale)} class="logo"><img src="/assets/logo.svg" alt={site} width="27" height="44" decoding="sync" /></a>
         <div id="menu">
           <ul class="pages">
             {pages.map((page) => {

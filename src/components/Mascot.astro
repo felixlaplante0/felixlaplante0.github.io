@@ -3,7 +3,7 @@ const french = Astro.currentLocale === "fr";
 ---
 
 <figure class="mascot">
-  <img src="/assets/logo.svg" alt={french ? "Mascotte en forme de courgette" : "Zucchini mascot"} />
+  <img src="/assets/logo.svg" decoding="sync" alt={french ? "Mascotte en forme de courgette" : "Zucchini mascot"} />
   <figcaption>{french ? "Ma courgette bien-aimée" : "My beloved zucchini"}</figcaption>
 </figure>
 
