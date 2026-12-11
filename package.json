@@ -9,21 +9,21 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@iconify-json/academicons": "^1.2.4",
     "@iconify-json/bi": "^1.2.7",
     "astro": "^7.3.5",
     "astro-icon": "^1.2.0",
-    "gsap": "^3.15.0",
+    "gsap": "^3.15.1",
     "headroom.js": "^0.12.0",
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@types/headroom.js": "^0.12.4",
     "@types/leaflet": "^1.9.23",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=24"
