@@ -1,3 +1,4 @@
+- **Décembre 2026** J’ai présenté mes travaux sur [l’ICA et l’inférence causale par distances de Wasserstein](https://arxiv.org/abs/2607.12832) au séminaire des doctorants en statistique de l’IRMAR, à Rennes.
 - **Octobre 2026** J’ai reçu une bourse de déplacement de l’[ICSDS 2026](https://sites.google.com/view/ims-icsds2026/home).
 - **Septembre 2026** J’ai mis en ligne [Atelier LLM](https://atelier-llm.pages.dev), qui réunit les diapositives, les notebooks et les notes de mon atelier sur les grands modèles de langage.
 - **Juillet 2026** Nouvelle prépublication, [Contrast-Free ICA and Causal Inference via Wasserstein Distances to the Gaussian](https://arxiv.org/abs/2607.12832).
