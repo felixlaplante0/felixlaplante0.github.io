@@ -1,0 +1,197 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[hmargin=1in, vmargin=0.85in]{geometry}
+\usepackage{fontspec}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{longtable}
+
+\definecolor{accent}{HTML}{0F4C81} % Pantone 19-4052 Classic Blue
+\definecolor{muted}{gray}{0.40}
+\usepackage[colorlinks=true, allcolors=black]{hyperref}
+
+\setmainfont[Path=fonts/, Extension=.otf, UprightFont=*-Regular, BoldFont=*-Semibold, ItalicFont=*-Italic, BoldItalicFont=*-SemiboldItalic]{LibertinusSerif}
+\linespread{0.97}
+\pagestyle{empty}
+
+% Two-column entries: muted dates on the left, content on the right.
+\newlength{\datewidth}\setlength{\datewidth}{3.1cm}
+\newlength{\colgap}\setlength{\colgap}{1em}
+\newcolumntype{D}{>{\raggedleft\arraybackslash\leavevmode\small\color{muted}}p{\datewidth}}
+\newcolumntype{C}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\datewidth-\colgap\relax}}
+\newenvironment{entries}{\begin{longtable}{@{}D@{\hspace{\colgap}}C@{}}}{\end{longtable}}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+
+% Sections: an accent bar in the date column, the title aligned with the content.
+\titleformat{\section}{\Large\scshape\color{accent}}{}{0pt}{\makebox[\datewidth][l]{\rule[0.3ex]{\datewidth}{2.5pt}}\hspace{\colgap}}
+\titlespacing{\section}{0pt}{1.2em}{0.6em}
+\preto{\section}{\Needspace{7\baselineskip}}
+
+\newcommand{\Small}{\fontsize{9.5pt}{11pt}\selectfont}
+\newcommand{\desc}[1]{{\leavevmode\footnotesize\color{black!80}#1}}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{30pt}{32pt}\selectfont F\'elix \textsc{Laplante}}\\[0.8em]
+\small
+\href{mailto:contact@felixlaplante.com}{contact@felixlaplante.com}
+\enspace{\color{muted}\textbullet}\enspace
+\href{https://felixlaplante.com}{felixlaplante.com}
+\enspace{\color{muted}\textbullet}\enspace
+\href{https://github.com/felixlaplante0}{github.com/felixlaplante0}
+\enspace{\color{muted}\textbullet}\enspace
+French \& Canadian
+\end{center}
+
+\vspace{0.3em}
+
+\section{Research Interests}
+
+\begin{entries}
+& Causal discovery, optimal transport, conformal prediction, statistical fairness, differential privacy.
+\end{entries}
+
+\section{Education}
+
+\begin{entries}
+\textsc{Oct. 2026\textendash{}Present} & \textbf{PhD in Causality, Universit\'e Paris-Saclay (LaMME)} \\*
+& \desc{Supervised by Christophe Ambroise, Gilles Blanchard and Pierre Humbert. Latent structure discovery and compatibility constraints in structural causal models.} \\[0.35em]
+
+\textsc{Sept. 2024\textendash{}Apr. 2026} & \textbf{Master in Mathematics and AI, Universit\'e Paris-Saclay} \\*
+& \desc{\textbf{Ranked 1\textsuperscript{st}, 19.28/20 in M1, 18.70/20 in M2.} Joint coursework with the Probability and Statistics program, co-organized with Institut Polytechnique de Paris.} \\[0.35em]
+
+\textsc{Sept. 2021\textendash{}Apr. 2024} & \textbf{Bachelor in Mathematics and Applications, Universit\'e d'\'Evry} \\*
+& \desc{\textbf{Ranked 1\textsuperscript{st}, 19.42/20 in L3.}}
+\end{entries}
+
+\section{Awards / Grants}
+
+\begin{entries}
+\textsc{Oct. 2026} & \textbf{ICSDS 2026 Student Travel Award} \\[0.35em]
+
+\textsc{June 2024} & \textbf{Sophie Germain Excellence Scholarship} \\*
+& \desc{Also selected for the non-cumulative \emph{MixtAI DATAIA} Excellence Scholarship.}
+\end{entries}
+
+\section{Peer-Reviewed Publications}
+
+\begin{entries}
+\textsc{Dec. 2024} & \textbf{Scalable Spectral Clustering Based on Vector Quantization} \\*
+& \emph{\Small{\textbf{F\'elix Laplante}, Christophe Ambroise}} \\*
+& \desc{\emph{Computo} journal paper \href{https://doi.org/10.57750/1gr8-bk61}{doi:10.57750/1gr8-bk61}.}
+\end{entries}
+
+\section{Preprints Under Review}
+
+\begin{entries}
+\textsc{July 2026} & \textbf{Contrast-Free ICA and Causal Inference via Wasserstein Distances to the Gaussian} \\*
+& \emph{\Small{\textbf{F\'elix Laplante}, Christophe Ambroise, Pierre Humbert}} \\*
+& \desc{Preprint \href{https://arxiv.org/abs/2607.12832}{arXiv:2607.12832}, under review at \emph{JMLR}. Submitted for presentation at \emph{ICSDS 2026}.} \\[0.35em]
+
+\textsc{May 2026} & \textbf{A Post-Processing Conformal Prediction Approach for Conditional Coverage via Pivotal Scores} \\*
+& \emph{\Small{\textbf{F\'elix Laplante}}} \\*
+& \desc{Preprint \href{https://arxiv.org/abs/2605.25852}{arXiv:2605.25852}, under review at an international conference.} \\[0.35em]
+
+\textsc{Oct. 2025} & \textbf{A General Framework for Joint Multi-State Models} \\*
+& \emph{\Small{\textbf{F\'elix Laplante}, Christophe Ambroise}} \\*
+& \desc{Preprint \href{https://arxiv.org/abs/2510.07128}{arXiv:2510.07128}, under review at \emph{Statistics and Computing}.}
+\end{entries}
+
+\section{Research Experience}
+
+\begin{entries}
+\textsc{Apr.\textendash{}Sept. 2026} & \textbf{Research internship in Causality, LaMME} \\*
+& \desc{Supervised by Christophe Ambroise and Pierre Humbert. Study of identifiability and causal discovery in structural causal models beyond the Gaussian setting. Development of Wasserstein-based methods for causal discovery.} \\[0.35em]
+
+\textsc{Apr.\textendash{}Sept. 2025} & \textbf{Research internship on Joint Models, INRAE} \\*
+& \desc{Supervised by Estelle Kuhn and Christophe Ambroise. Development of estimation and prediction methods for joint models and extension to multi-state models. Derivation of uniform high-probability bounds for survival functions, implementation of the \texttt{jmstate} package, simulation studies and analysis on real-world data, and comparison with state-of-the-art methods.} \\[0.35em]
+
+\textsc{Apr.\textendash{}June 2024} & \textbf{Research internship in Clustering, LaMME} \\*
+& \desc{Supervised by Christophe Ambroise. Design and implementation of a hierarchical topological clustering algorithm inspired by SVMs, \emph{Spectral Bridges}. Partitioning into Voronoi regions, followed by grouping and automatic detection of boundaries and low-density regions using spectral methods on a local scale-invariant affinity matrix.}
+\end{entries}
+
+\section{Talks / Posters}
+
+\begin{entries}
+\textsc{Dec. 2026} & \textbf{Contrast-Free ICA and Causal Inference via Wasserstein Distances to the Gaussian} \\*
+& \desc{Oral presentation at the \emph{PhD Students' Statistics Seminar} (IRMAR, Rennes) on Wasserstein-based independent component analysis and causal discovery.} \\[0.35em]
+
+\textsc{June 2026} & \textbf{A Post-Processing Conformal Prediction Approach for Conditional Coverage via Pivotal Scores} \\*
+& \desc{Poster presentation at \emph{Ukrainian Mathematics Days} (IHP) discussing the PIT-CP framework for conditional validity based on pivotal scores.} \\[0.35em]
+
+\textsc{June 2026} & \textbf{A General Framework for Joint Multi-State Models} \\*
+& \desc{Oral presentation at \emph{Journ\'ees de la Statistique} (Clermont-Ferrand) introducing a unified framework for longitudinal biomarkers and multi-state event processes.} \\[0.35em]
+
+\textsc{Sept. 2025} & \textbf{Uniform High-Probability Bands for Survival Functions} \\*
+& \desc{Poster presentation at \emph{StatMathAppli} (Fr\'ejus) deriving asymptotic uniform confidence bands under a joint modeling framework.} \\[0.35em]
+
+\textsc{June 2025} & \textbf{Selecting the Number of Clusters in a Clustering Algorithm} \\*
+& \desc{Oral presentation at \emph{Journ\'ees de la Statistique} (Marseille) introducing a connectivity-based score for scalable spectral clustering.}
+\end{entries}
+
+\section{Attended Events}
+
+\begin{entries}
+\textsc{Mar. 2026} & Workshop on Uncertainty Quantification and Causality (CAUSALI-T-AI, Jussieu) \\[0.35em]
+
+\textsc{Oct. 2025} & Winter School on Causality and Explainable AI (SCAI, Jussieu) \\[0.35em]
+
+\textsc{July 2025} & Working group on Topological Data Analysis (LaMME) \\[0.35em]
+
+\textsc{June 2025} & Working group on Causality (MIA Paris-Saclay)
+\end{entries}
+
+\section{Service}
+
+\begin{entries}
+\textsc{Sept. 2026} & Organizer of LLM sessions at LaMME \\[0.35em]
+
+\textsc{May 2026} & Co-organizer of a Causality Working Group at LaMME with Pierre Humbert
+\end{entries}
+
+\section{Teaching}
+
+\begin{entries}
+\textsc{2026\textendash{}2027} & Teaching assistant (TDs), Universit\'e d'\'Evry \textemdash{} 60 hours/year expected
+\end{entries}
+
+\section{Software}
+
+\begin{entries}
+\textsc{Python} & \textbf{\href{https://github.com/felixlaplante0/jmstate}{\texttt{jmstate}}} \textemdash{} joint multi-state models \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/pitcp}{\texttt{pitcp}}} \textemdash{} conformal prediction with pivotal scores \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/otica}{\texttt{otica}}} \textemdash{} Wasserstein-based independent component analysis \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/otlingam}{\texttt{otlingam}}} \textemdash{} Wasserstein-based causal discovery \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/sbcluster}{\texttt{sbcluster}}} \textemdash{} scalable spectral clustering \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/fastkmeanspp}{\texttt{fastkmeanspp}}} \textemdash{} C++-backed K-means++ \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/mimisbm}{\texttt{mimisbm}}} \textemdash{} multilayer stochastic block models \\[0.25em]
+& \textbf{\href{https://github.com/felixlaplante0/uniformbands}{\texttt{uniformbands}}} \textemdash{} uniform bands for survival functions
+\end{entries}
+
+\section{Languages}
+
+\begin{entries}
+\textsc{Native} & French, English
+\end{entries}
+
+\section{Referees}
+
+\begin{entries}
+\textsc{PhD supervisors} & Christophe Ambroise, Gilles Blanchard, Pierre Humbert \\[0.1em]
+\textsc{Former teachers} & Christophe Giraud, Christine Keribin
+\end{entries}
+
+\section{Interests \& Activities}
+
+\begin{entries}
+\textsc{Hobbies} & Photography, cycling, piano, hiking
+\end{entries}
+
+\end{document}
