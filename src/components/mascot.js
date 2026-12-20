@@ -60,21 +60,10 @@ function animateMascot(svg, ctx) {
   });
   silhouette.after(notch);
 
-  const clip = (id, paths) => {
-    const c = el("clipPath", { id });
-    c.append(...paths.map((p) => { const n = p.cloneNode(); n.removeAttribute("id"); return n; }));
-    defs.append(c);
-    return `url(#${id})`;
-  };
   const face = $("face");
-  const makeEye = (side) => {
-    const eye = wrap([...face.querySelectorAll(`[id^="${side}-"]`)]);
-    const glint = wrap([$(`${side}-glint`)]);
-    wrap([glint], { "clip-path": clip(`zm-${side}-pupil`, [$(`${side}-pupil`)]) });
-    return { eye, glint };
-  };
-  const { eye: eyeL, glint: glintL } = makeEye("left");
-  const { eye: eyeR, glint: glintR } = makeEye("right");
+  const makeEye = (side) => wrap([...face.querySelectorAll(`[id^="${side}-"]`)]);
+  const eyeL = makeEye("left");
+  const eyeR = makeEye("right");
 
   const groups = {};
   for (const [name, paths] of Object.entries(parts)) {
@@ -156,32 +145,6 @@ function animateMascot(svg, ctx) {
   };
   gsap.delayedCall(1.5, blink);
 
-  // Per-glint rest spot and rightward reach.
-  const gaze = [
-    { glint: glintL, rest: { x: 0, y: 0 }, right: 1 },
-    { glint: glintR, rest: { x: 0, y: 0 }, right: 5 },
-  ];
-  const toRest = (vars) => gaze.forEach(({ glint, rest }) => gsap.to(glint, { ...rest, ...vars }));
-  gaze.forEach(({ glint, rest }) => gsap.set(glint, rest));
-  const follow = (e) => {
-    if (state === "sleep" || state === "tired" || state === "love") return;
-    const ctm = face.getScreenCTM();
-    if (!ctm) return;
-    const cx = (275 * ctm.a) + ctm.e;
-    const cy = (472 * ctm.d) + ctm.f;
-    const dx = e.clientX - cx;
-    const dy = e.clientY - cy;
-    // Glints move in a tall ellipse: axes independent inside, clamped at its edge.
-    let qx = dx / 250;
-    let qy = dy / 250;
-    const r = Math.hypot(qx, qy);
-    if (r > 1) { qx /= r; qy /= r; }
-    for (const { glint, rest, right } of gaze) {
-      gsap.to(glint, { x: rest.x + qx * (qx > 0 ? right : 6), y: rest.y + qy * (qy < 0 ? 1 : 8.5),
-        duration: 0.25, ease: "power2.out", overwrite: "auto" });
-    }
-  };
-
   let happyTl;
   // Clicks in the last 40% of the hops queue a jump for touchdown; earlier ones are ignored.
   const LANDED = 0.78;
@@ -245,7 +208,6 @@ function animateMascot(svg, ctx) {
   });
   const tired = () => {
     state = "tired";
-    toRest({ y: 6, duration: 0.3 });
     gsap.to(leafSway, { timeScale: 0.5, duration: 0.6 });
     sweatTl.restart();
     const pant = { scaleY: 1.035, scaleX: 0.985, duration: 0.24, repeat: 11, yoyo: true, ease: "sine.inOut" };
@@ -271,7 +233,6 @@ function animateMascot(svg, ctx) {
     sweatTl.pause();
     gsap.to(drops, { opacity: 0, duration: 0.2 });
     gsap.to(leafSway, { timeScale: 1, duration: 0.5 });
-    toRest({ duration: 0.3 });
     standUp();
   };
   const standUp = () => gsap.timeline({ onComplete: () => { state = "idle"; idle.restart(); nap(); } })
@@ -290,7 +251,6 @@ function animateMascot(svg, ctx) {
     if (state !== "idle") return;
     state = "sleep";
     idle.pause();
-    toRest({ duration: 0.4 });
     gsap.to(leafSway, { timeScale: 0.4, duration: 1 });
     sleepTl = gsap.timeline()
       .to(eyes, { scaleY: 0.08, duration: 0.8, ease: "power2.inOut" }, 0)
@@ -390,7 +350,7 @@ function animateMascot(svg, ctx) {
   const SLEEP_AFTER = 6000;
   const nap = () => { clearTimeout(timer); timer = setTimeout(fallAsleep, SLEEP_AFTER); };
 
-  window.addEventListener("pointermove", ctx.add(null, (e) => { follow(e); nap(); }), { passive: true });
+  window.addEventListener("pointermove", nap, { passive: true });
   window.addEventListener("keydown", ctx.add(null, () => { wake(); nap(); }));
   svg.addEventListener("pointerenter", ctx.add(null, () => { wake(); nap(); }));
   svg.addEventListener("pointerdown", (e) => {
