@@ -1,0 +1,12 @@
+---
+import { Icon as Glyph } from "astro-icon/components";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<Glyph name={`ri:${name}`} class={className} aria-hidden="true" />

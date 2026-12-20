@@ -1,13 +1,10 @@
 ---
 import { Font, fontData } from "astro:assets";
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
-import { Icon } from "astro-icon/components";
-import logo from "../../public/assets/logo.svg?raw";
+import Icon from "../components/Icon.astro";
 import { pages, socials, title as site } from "../site";
 import "../styles/global.css";
 
-// Embedded in the page so the header never waits for a download.
-const logoSrc = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 const { title } = Astro.props.frontmatter;
 const locale = Astro.currentLocale === "fr" ? "fr" : "en";
 const otherLocale = locale === "fr" ? "en" : "fr";
@@ -17,8 +14,14 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-type="service">
   <head>
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta name="description" content={locale === "fr" ? "Félix Laplante, doctorant en causalité à l’Université Paris-Saclay." : "Félix Laplante, PhD student in causality at Université Paris-Saclay."} />
+    <meta property="og:title" content={title === site ? site : `${title} – ${site}`} />
+    <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
+    <meta property="og:type" content="website" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -61,10 +64,13 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
     </script>
   </head>
   <body>
+    <a class="skip" href="#content">{locale === "fr" ? "Aller au contenu" : "Skip to content"}</a>
     <header>
       <nav>
-        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="bi:list" /></button>
-        <a href={getRelativeLocaleUrl(locale)} class="logo"><img src={logoSrc} alt={site} width="27" height="44" decoding="sync" /></a>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="menu-line" /></button>
+        <a href={getRelativeLocaleUrl(locale)} class="logo">
+          <img src="/assets/logo.svg" alt={site} width="27" height="44" />
+        </a>
         <div id="menu">
           <ul class="pages">
             {pages.map((page) => {
@@ -82,14 +88,14 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
         <div class="site-settings">
           <a class="language" href={getRelativeLocaleUrl(otherLocale, path)} hreflang={otherLocale}
             aria-label={languageLabel} title={languageLabel}>
-            <Icon name="bi:globe2" />
+            <Icon name="translate-2" />
             <span aria-hidden="true">{locale.toUpperCase()}</span>
           </a>
-          <button id="theme" aria-label={themeLabel} title={themeLabel}><Icon name="bi:sun" class="light" /><Icon name="bi:moon-stars" class="dark" /></button>
+          <button id="theme" aria-label={themeLabel} title={themeLabel}><Icon name="sun-line" class="light" /><Icon name="moon-line" class="dark" /></button>
         </div>
       </nav>
     </header>
-    <main>
+    <main id="content" class:list={["wrap", { profile: title === site }]}>
       <h1>{title}</h1>
       <slot />
     </main>

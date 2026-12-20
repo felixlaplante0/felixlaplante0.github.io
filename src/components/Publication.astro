@@ -1,7 +1,7 @@
 ---
 import { getEntries, render, type CollectionEntry } from "astro:content";
 import { Code } from "astro:components";
-import { Icon } from "astro-icon/components";
+import Icon from "./Icon.astro";
 import { monthYear } from "../lib/dates";
 
 interface Props {
@@ -16,10 +16,10 @@ const [authors, { Content }] = await Promise.all([getEntries(entry.data.authors)
 
 const repos = typeof code === "string" ? { "": code } : (code ?? {});
 const links = [
-  doi && { kind: "doi", label: "DOI", href: `https://doi.org/${doi}`, icon: "academicons:doi" },
-  arxiv && { kind: "arxiv", label: "arXiv", href: `https://arxiv.org/abs/${arxiv}`, icon: "academicons:arxiv" },
-  arxiv && { kind: "pdf", label: "PDF", href: `https://arxiv.org/pdf/${arxiv}`, icon: "bi:file-earmark-pdf" },
-  ...Object.entries(repos).map(([name, href]) => ({ kind: "code", label: `Code ${name}`.trim(), href, icon: "bi:github" })),
+  doi && { kind: "doi", label: "DOI", href: `https://doi.org/${doi}`, icon: "link" },
+  arxiv && { kind: "arxiv", label: "arXiv", href: `https://arxiv.org/abs/${arxiv}`, icon: "file-text-line" },
+  arxiv && { kind: "pdf", label: "PDF", href: `https://arxiv.org/pdf/${arxiv}`, icon: "download-line" },
+  ...Object.entries(repos).map(([name, href]) => ({ kind: "code", label: `Code ${name}`.trim(), href, icon: "github-fill" })),
 ].filter((link) => !!link);
 ---
 
@@ -34,13 +34,13 @@ const links = [
   <div class="links">
     {links.map(({ kind, label, href, icon }) => <a class={kind} href={href}><Icon name={icon} />{label}</a>)}
     <details class="abstract">
-      <summary><Icon name="bi:text-paragraph" />{french ? "Résumé (en anglais)" : "Abstract"}</summary>
+      <summary><Icon name="align-left" />{french ? "Résumé (en anglais)" : "Abstract"}</summary>
       <div lang="en"><Content /></div>
     </details>
     <details class="bibtex">
-      <summary><Icon name="bi:quote" />BibTeX</summary>
+      <summary><Icon name="double-quotes-l" />BibTeX</summary>
       <Code code={bibtex} lang="bibtex" themes={{ light: "github-light", dark: "github-dark" }} defaultColor="light-dark()" />
-      <button class="copy" aria-label={french ? "Copier le BibTeX" : "Copy BibTeX"} title={french ? "Copier" : "Copy"}><Icon name="bi:clipboard" /></button>
+      <button class="copy" aria-label={french ? "Copier le BibTeX" : "Copy BibTeX"} title={french ? "Copier" : "Copy"}><Icon name="file-copy-line" /></button>
     </details>
   </div>
 </article>

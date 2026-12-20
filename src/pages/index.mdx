@@ -3,18 +3,9 @@ layout: ../layouts/Base.astro
 title: Félix Laplante
 ---
 
-import Mascot from "../components/Mascot.astro";
-import Quote from "../components/Quote.astro";
-import { Content as News } from "../content/news.md";
+import Profile from "../components/Profile.astro";
 
-<Mascot />
-
-<Quote
-  translation="Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away."
-  author="Antoine de Saint-Exupéry"
->
-  La perfection est atteinte, non pas lorsqu'il n'y a plus rien à ajouter, mais lorsqu'il n'y a plus rien à retirer.
-</Quote>
+<Profile>
 
 I started my PhD in **causality** in October 2026 at the Laboratoire de Mathématiques et Modélisation d’Évry (LaMME), Université Paris-Saclay, under the supervision of [Christophe Ambroise](https://ambroise.cloud), [Gilles Blanchard](https://www.imo.universite-paris-saclay.fr/~blanchard/) and [Pierre Humbert](https://pierrehmbt.github.io). I completed my master’s in mathematics and artificial intelligence at Université Paris-Saclay, where I graduated at the top of my class. I’m interested in causal discovery, optimal transport, conformal prediction and statistical fairness. I enjoy working on the theory as much as developing algorithms and making them run faster in Python.
 
@@ -22,7 +13,4 @@ I play the piano regularly, enjoy gardening and travel whenever I get the chance
 
 I also do macro photography. I like taking the time to look closely at insects, spiders and small plants that usually go unnoticed, and trying to do them justice in a photograph.
 
-<section class="news">
-  <h3>Latest News</h3>
-  <News />
-</section>
+</Profile>

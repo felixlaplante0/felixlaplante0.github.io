@@ -1,3 +1,4 @@
+- **December 18, 2026** I presented [Contrast-Free ICA and Causal Inference via Wasserstein Distances to the Gaussian](https://arxiv.org/abs/2607.12832) at [ICSDS 2026](https://sites.google.com/view/ims-icsds2026/home) in Split, Croatia.
 - **December 2026** Gave a talk on [ICA and causal inference with Wasserstein distances](https://arxiv.org/abs/2607.12832) at the PhD Students’ Statistics Seminar of IRMAR in Rennes.
 - **October 2026** I'm delighted to have been awarded the [ICSDS 2026](https://sites.google.com/view/ims-icsds2026/home) Student Travel Award.
 - **September 2026** Launched [Atelier LLM](https://atelier-llm.pages.dev), the course materials (slides, notebooks and notes) for my workshop on large language models.
