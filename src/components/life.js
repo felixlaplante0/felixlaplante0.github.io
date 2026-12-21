@@ -41,8 +41,8 @@ function draw() {
   for (let i = 0; i < shade.length; i++) {
     if (shade[i] < 0.02) continue;
     const y = Math.floor(i / cols);
-    // Halves every third of the screen, which the eye reads as an even fade.
-    ctx.globalAlpha = shade[i] * 2 ** (-3 * (1 - (y + 1) / rows));
+    // An exponential fade, which the eye reads as an even fade.
+    ctx.globalAlpha = shade[i] * 2 ** (-2.5 * (1 - (y + 1) / rows));
     ctx.fillRect((i % cols) * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2);
   }
 }
