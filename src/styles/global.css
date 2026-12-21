@@ -378,7 +378,7 @@ thead { display: none; }
 }
 
 /* Pale cells stand out more on a dark background. */
-[data-theme="dark"] .life { opacity: .055; }
+[data-theme="dark"] .life { opacity: .045; }
 
 @media (width < 46rem) {
   .mascot { width: 24%; margin-left: .8rem; }
