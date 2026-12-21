@@ -13,6 +13,6 @@ export const socials = [
   { href: "mailto:contact@felixlaplante.com", label: "Email", labelFr: "Courriel", icon: "mail-line" },
   { href: "https://arxiv.org/search/stat?searchtype=author&query=Laplante,+F", label: "arXiv", icon: "file-text-line" },
   { href: "https://scholar.google.com/citations?user=uRGOOqIAAAAJ", label: "Google Scholar", icon: "graduation-cap-line" },
-  { href: "https://github.com/felixlaplante0", label: "GitHub", icon: "github-fill" },
-  { href: "https://www.linkedin.com/in/felix-laplante/", label: "LinkedIn", icon: "linkedin-box-fill" },
+  { href: "https://github.com/felixlaplante0", label: "GitHub", icon: "github-line" },
+  { href: "https://www.linkedin.com/in/felix-laplante/", label: "LinkedIn", icon: "linkedin-line" },
 ];

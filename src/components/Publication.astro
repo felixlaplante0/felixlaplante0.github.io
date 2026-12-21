@@ -19,7 +19,7 @@ const links = [
   doi && { kind: "doi", label: "DOI", href: `https://doi.org/${doi}`, icon: "link" },
   arxiv && { kind: "arxiv", label: "arXiv", href: `https://arxiv.org/abs/${arxiv}`, icon: "file-text-line" },
   arxiv && { kind: "pdf", label: "PDF", href: `https://arxiv.org/pdf/${arxiv}`, icon: "download-line" },
-  ...Object.entries(repos).map(([name, href]) => ({ kind: "code", label: `Code ${name}`.trim(), href, icon: "github-fill" })),
+  ...Object.entries(repos).map(([name, href]) => ({ kind: "code", label: `Code ${name}`.trim(), href, icon: "github-line" })),
 ].filter((link) => !!link);
 ---
 
