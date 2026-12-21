@@ -2,15 +2,20 @@
 import { Font, fontData } from "astro:assets";
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
 import Icon from "../components/Icon.astro";
+import Life from "../components/Life.astro";
 import { pages, socials, title as site } from "../site";
 import "../styles/global.css";
 
 const { title } = Astro.props.frontmatter;
-const locale = Astro.currentLocale === "fr" ? "fr" : "en";
-const otherLocale = locale === "fr" ? "en" : "fr";
+const french = Astro.currentLocale === "fr";
+const locale = french ? "fr" : "en";
+const otherLocale = french ? "en" : "fr";
 const path = Astro.url.pathname.slice(getRelativeLocaleUrl(locale).replace(/\/$/, "").length);
-const themeLabel = locale === "fr" ? "Basculer le mode sombre" : "Toggle dark mode";
-const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to English";
+const themeLabel = french ? "Basculer le mode sombre" : "Toggle dark mode";
+const languageLabel = french ? "Switch to English" : "Passer en français";
+const home = title === site;
+const fullTitle = home ? site : `${title} – ${site}`;
+const url = getAbsoluteLocaleUrl(locale, path);
 ---
 
 <!doctype html>
@@ -18,16 +23,16 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
   <head>
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <meta name="description" content={locale === "fr" ? "Félix Laplante, doctorant en causalité à l’Université Paris-Saclay." : "Félix Laplante, PhD student in causality at Université Paris-Saclay."} />
-    <meta property="og:title" content={title === site ? site : `${title} – ${site}`} />
-    <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
+    <meta name="description" content={french ? "Félix Laplante, doctorant en causalité à l’Université Paris-Saclay." : "Félix Laplante, PhD student in causality at Université Paris-Saclay."} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>{title === site ? site : `${title} – ${site}`}</title>
+    <title>{fullTitle}</title>
     <link rel="icon" href="/assets/logo.svg" />
-    <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />
+    <link rel="canonical" href={url} />
     <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl("en", path)} />
     <link rel="alternate" hreflang="fr" href={getAbsoluteLocaleUrl("fr", path)} />
     <script is:inline>
@@ -57,14 +62,14 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
         });
       })();
     </script>
-    {/* Preload every font declared in astro.config.mjs. */}
-    {Object.keys(fontData).map((name) => <Font cssVariable={name as keyof typeof fontData} preload />)}
+    {/* Only the home page uses the serif. */}
+    {Object.keys(fontData).map((name) => <Font cssVariable={name as keyof typeof fontData} preload={home || name !== "--font-serif"} />)}
     <script is:inline>
       document.documentElement.dataset.theme = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     </script>
   </head>
   <body>
-    <a class="skip" href="#content">{locale === "fr" ? "Aller au contenu" : "Skip to content"}</a>
+    <a class="skip" href="#content">{french ? "Aller au contenu" : "Skip to content"}</a>
     <header>
       <nav>
         <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="menu-line" /></button>
@@ -80,7 +85,7 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
           </ul>
           <ul class="socials">
             {socials.map(({ href, label, labelFr, icon }) => {
-              const name = locale === "fr" ? (labelFr ?? label) : label;
+              const name = french ? (labelFr ?? label) : label;
               return <li><a href={href} aria-label={name} title={name}><Icon name={icon} /></a></li>;
             })}
           </ul>
@@ -95,10 +100,11 @@ const languageLabel = otherLocale === "fr" ? "Passer en français" : "Switch to 
         </div>
       </nav>
     </header>
-    <main id="content" class:list={["wrap", { profile: title === site }]}>
+    <main id="content" class:list={{ profile: home }}>
       <h1>{title}</h1>
       <slot />
     </main>
+    <Life />
     <script>
       import Headroom from "headroom.js";
 

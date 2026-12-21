@@ -16,10 +16,10 @@ const [authors, { Content }] = await Promise.all([getEntries(entry.data.authors)
 
 const repos = typeof code === "string" ? { "": code } : (code ?? {});
 const links = [
-  doi && { kind: "doi", label: "DOI", href: `https://doi.org/${doi}`, icon: "link" },
-  arxiv && { kind: "arxiv", label: "arXiv", href: `https://arxiv.org/abs/${arxiv}`, icon: "file-text-line" },
-  arxiv && { kind: "pdf", label: "PDF", href: `https://arxiv.org/pdf/${arxiv}`, icon: "download-line" },
-  ...Object.entries(repos).map(([name, href]) => ({ kind: "code", label: `Code ${name}`.trim(), href, icon: "github-line" })),
+  doi && { label: "DOI", href: `https://doi.org/${doi}`, icon: "link" },
+  arxiv && { label: "arXiv", href: `https://arxiv.org/abs/${arxiv}`, icon: "file-text-line" },
+  arxiv && { label: "PDF", href: `https://arxiv.org/pdf/${arxiv}`, icon: "download-line" },
+  ...Object.entries(repos).map(([name, href]) => ({ label: `Code ${name}`.trim(), href, icon: "github-line" })),
 ].filter((link) => !!link);
 ---
 
@@ -32,12 +32,12 @@ const links = [
   </p>
   <p class="venue"><Fragment set:html={french ? venueFr : venue} />, {monthYear(date, locale)}</p>
   <div class="links">
-    {links.map(({ kind, label, href, icon }) => <a class={kind} href={href}><Icon name={icon} />{label}</a>)}
+    {links.map(({ label, href, icon }) => <a href={href}><Icon name={icon} />{label}</a>)}
     <details class="abstract">
       <summary><Icon name="align-left" />{french ? "Résumé (en anglais)" : "Abstract"}</summary>
       <div lang="en"><Content /></div>
     </details>
-    <details class="bibtex">
+    <details>
       <summary><Icon name="double-quotes-l" />BibTeX</summary>
       <Code code={bibtex} lang="bibtex" themes={{ light: "github-light", dark: "github-dark" }} defaultColor="light-dark()" />
       <button class="copy" aria-label={french ? "Copier le BibTeX" : "Copy BibTeX"} title={french ? "Copier" : "Copy"}><Icon name="file-copy-line" /></button>

@@ -1,5 +1,6 @@
 :root {
   color-scheme: light dark;
+  scrollbar-gutter: stable;
   --primary: light-dark(#205ec1, #8cbdff);
   --text: light-dark(#303641, #dee5ef);
   --heading: light-dark(#17202c, #f5f8ff);
@@ -28,33 +29,25 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
-
-h1,
-h2,
-h3 {
-  color: var(--heading);
-  font-family: var(--font-heading);
-  line-height: 1.2;
-}
+main a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .18em; }
+main a:hover { text-decoration-color: currentColor; }
 
 h1,
 h2 {
+  color: var(--heading);
+  font-family: var(--font-heading);
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
+
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4vw, 2.3rem); }
+.profile h1 { margin-bottom: 1rem; letter-spacing: -.045em; }
 
 h2 {
   margin: 2rem 0 0;
   font-size: 1.35rem;
   padding-bottom: .45rem;
   border-bottom: 1px solid var(--rule);
-}
-
-h3 {
-  font-size: 1rem;
-  margin: 0 0 0.15rem;
 }
 
 code {
@@ -81,10 +74,6 @@ button {
 [data-theme="light"] #theme .dark,
 [data-theme="dark"] #theme .light {
   display: none;
-}
-
-html {
-  scrollbar-gutter: stable;
 }
 
 header {
@@ -132,7 +121,6 @@ nav {
   button:hover,
   [aria-current="page"] {
     color: var(--primary);
-    text-decoration: none;
   }
 
   #menu {
@@ -152,17 +140,9 @@ nav {
     text-decoration-line: underline;
   }
 
-  [data-icon] {
-    width: 1.375rem;
-    height: 1.375rem;
-  }
-
-  .socials {
-    margin-left: auto;
-  }
-
   .socials, .site-settings {
     display: flex;
+    margin-left: auto;
     align-items: center;
     gap: .18rem;
   }
@@ -171,13 +151,24 @@ nav {
     min-width: 2.15rem;
   }
 
-  .menu-toggle {
-    display: none;
+  @media (width >= 60rem) {
+    .menu-toggle {
+      display: none;
+    }
+
+    .site-settings::before {
+      content: "";
+      height: 1.4rem;
+      margin-right: .4rem;
+      border-left: 1px solid var(--rule);
+    }
   }
 
   @media (width < 60rem) {
-    .menu-toggle {
-      display: inline-flex;
+    padding: .4rem 1rem;
+
+    :is(button, .socials a, .logo, .language) {
+      min-width: 44px;
     }
 
     #menu {
@@ -197,35 +188,32 @@ nav {
       flex-direction: column;
     }
 
+    .pages a {
+      font-size: 1.08rem;
+    }
+
     .socials {
       margin-left: 0;
+      gap: .25rem;
     }
-  }
-}
-
-.site-settings {
-  margin-left: auto;
-}
-
-@media (width >= 60rem) {
-  .site-settings::before {
-    content: "";
-    height: 1.4rem;
-    margin-right: .4rem;
-    border-left: 1px solid var(--rule);
   }
 }
 
 .language {
   gap: .3rem;
   padding-inline: .5rem;
-  font-size: .78rem;
+
+  span {
+    font-size: .78rem;
+  }
 }
 
 main {
   max-width: 50rem;
   margin: 0 auto;
   padding: clamp(1.7rem, 4vw, 3rem) 1.25rem 5rem;
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  backdrop-filter: blur(3px);
 }
 
 table {
@@ -252,17 +240,15 @@ td:first-child {
   border-bottom: 1px solid var(--rule);
 
   h3 {
-    font-family: var(--font-body);
+    margin: 0 0 .15rem;
+    color: var(--heading);
     font-size: 1.12rem;
     font-weight: 600;
+    line-height: 1.2;
   }
 
   p {
     margin: 0 0 0.15rem;
-  }
-
-  .authors strong {
-    font-weight: 600;
   }
 
   .venue {
@@ -295,7 +281,6 @@ td:first-child {
     > a:hover,
     summary:hover,
     [open] summary {
-      text-decoration: none;
       color: var(--primary);
       border-bottom-color: currentColor;
     }
@@ -342,17 +327,11 @@ td:first-child {
 .map {
   position: relative;
   z-index: 0;
-  width: 100%;
   height: 360px;
   margin-top: 1.2rem;
   border: 1px solid var(--rule);
   border-radius: 4px;
   overflow: hidden;
-}
-
-.map-pin {
-  background: none;
-  border: 0;
 }
 
 .skip {
@@ -368,12 +347,6 @@ td:first-child {
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 #content { scroll-margin-top: 5rem; }
 
-main a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .18em; }
-main a:hover { text-decoration-color: currentColor; }
-
-
-h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4vw, 2.3rem); }
-.profile h1 { margin-bottom: 1rem; letter-spacing: -.045em; }
 .bio p, .news li, .entry p:not(.venue, .authors), .entry .abstract > div {
   text-align: justify;
   hyphens: auto;
@@ -391,12 +364,19 @@ h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4vw, 2.3rem); }
 .news li { position: relative; padding: .86rem 0 .86rem 10rem; border-bottom: 1px solid var(--rule); }
 .news strong { font-size: .93rem; font-variant-numeric: tabular-nums; position: absolute; left: 0; color: var(--muted); font-weight: 400; }
 
-@media (width < 60rem) {
-  nav { padding: .4rem 1rem; }
-  nav .socials { gap: .25rem; }
-  nav :is(button, .socials a, .logo, .language) { min-width: 44px; min-height: 44px; }
-  .pages a { font-size: 1.08rem; }
+.life {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  color: var(--primary);
+  opacity: .16;
+  pointer-events: none;
 }
+
+/* Pale cells stand out more on a dark background. */
+[data-theme="dark"] .life { opacity: .09; }
 
 @media (width < 46rem) {
   .mascot { width: 24%; margin-left: .8rem; }
@@ -413,5 +393,5 @@ h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4vw, 2.3rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::after { transition: none !important; }
+  * { transition: none !important; }
 }

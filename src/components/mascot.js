@@ -1,11 +1,11 @@
 import { gsap } from "gsap";
 
 const svg = document.querySelector(".mascot svg");
-if (svg && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  gsap.context((ctx) => animateMascot(svg, ctx));
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  animateMascot(svg);
 }
 
-function animateMascot(svg, ctx) {
+function animateMascot(svg) {
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => svg.querySelector(`#${id}`);
   const el = (tag, attrs = {}) => {
@@ -14,8 +14,8 @@ function animateMascot(svg, ctx) {
     return node;
   };
   const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => $(`path${a + i}`));
-  const wrap = (nodes, attrs = {}) => {
-    const g = el("g", attrs);
+  const wrap = (nodes) => {
+    const g = el("g");
     nodes[0].before(g);
     g.append(...nodes);
     return g;
@@ -46,7 +46,7 @@ function animateMascot(svg, ctx) {
     inside.setAttribute("fill", "#000");
     inside.setAttribute("stroke", "#000");
     inside.setAttribute("stroke-width", band);
-    m.append(el("rect", { x: -100, y: -100, width: 800, height: 1150, fill: "#fff" }), inside);
+    m.append(el("rect", { ...box, fill: "#fff" }), inside);
     defs.append(m);
     return `url(#${id})`;
   };
@@ -69,13 +69,11 @@ function animateMascot(svg, ctx) {
   for (const [name, paths] of Object.entries(parts)) {
     groups[name] = wrap(paths);
     const rim = $(`outline-${name}`);
-    if (rim) {
-      for (const attr of ["fill", "stroke", "stroke-width", "stroke-linejoin"]) {
-        rim.setAttribute(attr, outline.getAttribute(attr));
-      }
-      if (name !== "armL") rim.setAttribute("mask", name.startsWith("leg") ? offBodyFeet : offBodyMask);
-      groups[name].prepend(rim);
+    for (const attr of ["fill", "stroke", "stroke-width", "stroke-linejoin"]) {
+      rim.setAttribute(attr, outline.getAttribute(attr));
     }
+    if (name !== "armL") rim.setAttribute("mask", name.startsWith("leg") ? offBodyFeet : offBodyMask);
+    groups[name].prepend(rim);
   }
   const { armL, armR, legL, legR, leaf } = groups;
   // Jumps move an outer wrapper so the sway never has to stop.
@@ -86,13 +84,14 @@ function animateMascot(svg, ctx) {
   armL.children[0].after(el("ellipse", { cx: 162, cy: 542, rx: 34, ry: 32, fill: "#55c775" }));
   const upper = wrap([...artwork.children].filter((n) => ![legR, armR, legL, armL].includes(n)));
   const root = wrap([legL, armL, upper, legR, armR]);
-  const shadow = el("ellipse", { cx: 290, cy: 922, rx: 215, ry: 20, fill: "#074e2d", opacity: 0.18 });
+  const shadow = el("ellipse", { cx: 290, cy: 922, rx: 215, ry: 20, fill: "light-dark(#074e2d, #55c775)", opacity: 0.18 });
   root.before(shadow);
   const arms = [armL, armR];
   const legs = [legL, legR];
   const eyes = [eyeL, eyeR];
 
-  const zzz = el("g", { fill: "#074e2d", "font-family": "sans-serif", "font-weight": "700" });
+  const ink = "light-dark(#074e2d, #2fb361)";
+  const zzz = el("g", { fill: ink, "font-family": "sans-serif", "font-weight": "700" });
   const zs = [0, 1, 2].map(() => {
     const t = el("text", { x: 430, y: 330, "font-size": 85, opacity: 0 });
     t.textContent = "z";
@@ -106,7 +105,7 @@ function animateMascot(svg, ctx) {
     el("path", { d: "M 0 -22 C 8 -8 13 0 13 8 A 13 13 0 0 1 -13 8 C -13 0 -8 -8 0 -22 Z", opacity: 0 }));
   sweat.append(...drops);
   svg.append(sweat);
-  const bang = el("text", { x: 440, y: 310, "font-size": 100, "font-family": "sans-serif", "font-weight": 800, fill: "#074e2d", opacity: 0 });
+  const bang = el("text", { x: 440, y: 310, "font-size": 100, "font-family": "sans-serif", "font-weight": 800, fill: ink, opacity: 0 });
   bang.textContent = "!";
   svg.append(bang);
   svg.style.overflow = "visible";
@@ -235,7 +234,8 @@ function animateMascot(svg, ctx) {
     gsap.to(leafSway, { timeScale: 1, duration: 0.5 });
     standUp();
   };
-  const standUp = () => gsap.timeline({ onComplete: () => { state = "idle"; idle.restart(); nap(); } })
+  const settle = () => { state = "idle"; idle.restart(); nap(); };
+  const standUp = () => gsap.timeline({ onComplete: settle })
     .to([upper, ...arms, ...legs], { x: 0, y: 0, rotation: 0, scaleY: 1, scaleX: 1, duration: 0.45, ease: "back.out(2)" }, 0)
     .to(shadow, { scale: 1, opacity: 0.18, duration: 0.45 }, 0)
     .to(eyes, { scaleY: 1, duration: 0.25 }, 0.15);
@@ -265,12 +265,12 @@ function animateMascot(svg, ctx) {
   const wake = () => {
     if (state !== "sleep") return;
     state = "waking";
-    sleepTl?.kill();
+    sleepTl.kill();
     zTl.pause();
     gsap.to(zs, { opacity: 0, duration: 0.2 });
     gsap.to(leafSway, { timeScale: 1, duration: 0.5 });
     // Startled: pops up, eyes wide, arms flung out, "!" above the head.
-    gsap.timeline({ onComplete: () => { state = "idle"; idle.restart(); nap(); } })
+    gsap.timeline({ onComplete: settle })
       .to([upper, ...arms, ...legs], { x: 0, y: 0, rotation: 0, scaleY: 1, scaleX: 1, duration: 0.2, ease: "power2.out" }, 0)
       .to(shadow, { scale: 1, opacity: 0.18, duration: 0.3 }, 0)
       .to(eyes, { scaleY: 1.3, scaleX: 1.2, duration: 0.12, ease: "power2.out" }, 0)
@@ -335,7 +335,7 @@ function animateMascot(svg, ctx) {
     if (state !== "love") return;
     petted = true;
     clearTimeout(loveTimer);
-    loveTimer = setTimeout(finishLove, 800);
+    loveTimer = setTimeout(endLove, 800);
     const { left, width } = svg.getBoundingClientRect();
     gsap.to(root, { rotation: gsap.utils.clamp(-1, 1, (e.clientX - left) / width * 2 - 1), duration: 0.4, overwrite: "auto" });
     if (e.timeStamp - lastHeart > 220) {
@@ -344,31 +344,30 @@ function animateMascot(svg, ctx) {
     }
   };
 
-  const finishLove = ctx.add(null, endLove);
-  const fallAsleep = ctx.add(null, sleep);
   let timer;
   const SLEEP_AFTER = 6000;
-  const nap = () => { clearTimeout(timer); timer = setTimeout(fallAsleep, SLEEP_AFTER); };
+  const nap = () => { clearTimeout(timer); timer = setTimeout(sleep, SLEEP_AFTER); };
 
   window.addEventListener("pointermove", nap, { passive: true });
-  window.addEventListener("keydown", ctx.add(null, () => { wake(); nap(); }));
-  svg.addEventListener("pointerenter", ctx.add(null, () => { wake(); nap(); }));
+  const rouse = () => { wake(); nap(); };
+  window.addEventListener("keydown", rouse);
+  svg.addEventListener("pointerenter", rouse);
   svg.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     rubbing = { x: e.clientX, y: e.clientY, t: e.timeStamp, energy: 0 };
     petted = false;
   });
-  svg.addEventListener("pointermove", ctx.add(null, rub));
+  svg.addEventListener("pointermove", rub);
   const release = () => { rubbing = null; endLove(); };
-  window.addEventListener("pointerup", ctx.add(null, release));
-  window.addEventListener("pointercancel", ctx.add(null, release));
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
   svg.style.touchAction = "none";
-  svg.addEventListener("click", ctx.add(null, () => {
+  svg.addEventListener("click", () => {
     nap();
-    if (petted) petted = false;
-    else if (state === "sleep") wake();
+    if (petted) return;
+    if (state === "sleep") wake();
     else press();
-  }));
+  });
   svg.style.cursor = "pointer";
   svg.style.webkitTapHighlightColor = "transparent";
   nap();

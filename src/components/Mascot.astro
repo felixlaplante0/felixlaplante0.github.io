@@ -4,7 +4,7 @@ import logo from "../../public/assets/logo.svg?raw";
 const french = Astro.currentLocale === "fr";
 const label = french ? "Mascotte en forme de courgette" : "Zucchini mascot";
 // Inlined so the animation edits the drawing in place instead of swapping an image for it.
-const svg = logo.replace("<svg", `<svg class="mascot-svg" role="img" aria-label="${label}"`);
+const svg = logo.replace("<svg", `<svg role="img" aria-label="${label}"`);
 ---
 
 <figure class="mascot">
@@ -12,6 +12,4 @@ const svg = logo.replace("<svg", `<svg class="mascot-svg" role="img" aria-label=
   <figcaption>{french ? "Ma courgette bien-aimée" : "My beloved zucchini"}</figcaption>
 </figure>
 
-<script>
-  import "./mascot.js";
-</script>
+<script src="./mascot.js"></script>

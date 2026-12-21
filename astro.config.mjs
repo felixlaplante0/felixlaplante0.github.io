@@ -10,7 +10,6 @@ export default defineConfig({
   i18n: {
     defaultLocale: "en",
     locales: ["en", "fr"],
-    routing: { prefixDefaultLocale: false },
   },
   integrations: [mdx(), icon(), sitemap()],
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
@@ -30,6 +29,6 @@ export default defineConfig({
   fonts: [
     font("Source Sans 3", "--font-body", { weights: [400, 600], styles: ["normal", "italic"], fallbacks: ["system-ui", "sans-serif"] }),
     font("DM Sans", "--font-heading", { weights: [700], styles: ["normal"], fallbacks: ["system-ui", "sans-serif"] }),
-    font("EB Garamond", "--font-serif", { styles: ["normal", "italic"], fallbacks: ["Georgia", "serif"] }),
+    font("EB Garamond", "--font-serif", { styles: ["italic"], fallbacks: ["Georgia", "serif"] }),
   ],
 });
