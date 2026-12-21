@@ -221,19 +221,21 @@ table {
   border-collapse: collapse;
 }
 
-th,
 td {
   padding: .85rem .5rem;
   border-bottom: 1px solid var(--rule);
-  text-align: left;
   vertical-align: top;
 }
 
-td:first-child, th:first-child { padding-left: 0; font-weight: 600; }
-
 td:first-child {
+  width: 9rem;
+  padding-left: 0;
+  font-weight: 600;
   white-space: nowrap;
 }
+
+/* Markdown tables always come with a header row. */
+thead { display: none; }
 
 .entry {
   padding: 1.5rem 0;
@@ -386,9 +388,8 @@ td:first-child {
   .news li { padding-left: 0; }
   .news strong { position: static; display: block; font-size: 1rem; }
   table { table-layout: fixed; }
-  th:first-child { width: 34%; }
-  td:first-child { white-space: normal; }
-  td, th { overflow-wrap: anywhere; padding-right: 0; font-size: 1rem; }
+  td:first-child { width: 34%; white-space: normal; }
+  td { overflow-wrap: anywhere; padding-right: 0; font-size: 1rem; }
   h1 { font-size: min(7.7vw, 1.9rem); overflow-wrap: anywhere; }
 }
 
