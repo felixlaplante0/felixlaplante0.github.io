@@ -373,12 +373,12 @@ thead { display: none; }
   width: 100%;
   height: 100vh;
   color: var(--primary);
-  opacity: .12;
+  --strength: .12;
   pointer-events: none;
 }
 
 /* Pale cells stand out more on a dark background. */
-[data-theme="dark"] .life { opacity: .045; }
+[data-theme="dark"] .life { --strength: .045; }
 
 @media (width < 46rem) {
   .mascot { width: 24%; margin-left: .8rem; }

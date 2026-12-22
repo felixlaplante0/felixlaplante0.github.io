@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { dawn, heart, nightfall, rain, ripple } from "./life.js";
 
 const svg = document.querySelector(".mascot svg");
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -182,7 +183,8 @@ function animateMascot(svg) {
         .to(root, { y: 0, scaleY: 0.95, scaleX: 1.03, duration: down, ease: "power2.in" }, t + up)
         .to(shadow, { scale: 1, opacity: 0.18, duration: down, ease: "power2.in" }, t + up)
         .to(legs, { rotation: 0, duration: down, ease: "power2.in" }, t + up)
-        .to(leafJump, { rotation: -4, duration: down, ease: "power1.in" }, t + up);
+        .to(leafJump, { rotation: -4, duration: down, ease: "power1.in" }, t + up)
+        .add(() => ripple(shadow, h * 4), t + up + down);
     };
     happyTl = gsap.timeline({ onComplete: worn ? tired : () => { state = "idle"; idle.resume(); } });
     hop(0, 60, 0.22, 0.2);
@@ -203,7 +205,8 @@ function animateMascot(svg) {
     sweatTl.fromTo(drop,
       { x: x0, y: 262, rotation: left ? -35 : 35, scale: 0.8, opacity: 0, transformOrigin: "50% 50%" },
       { x: x0 + (left ? -120 : 120), y: 360, rotation: left ? -75 : 75, scale: 1.55, duration: 1, ease: "power1.in",
-        keyframes: { opacity: [0, 1, 1, 0] } }, i * 0.3);
+        keyframes: { opacity: [0, 1, 1, 0] } }, i * 0.3)
+      .add(rain, i * 0.3 + 0.05);
   });
   const tired = () => {
     state = "tired";
@@ -250,6 +253,7 @@ function animateMascot(svg) {
   const sleep = () => {
     if (state !== "idle") return;
     state = "sleep";
+    nightfall();
     idle.pause();
     gsap.to(leafSway, { timeScale: 0.4, duration: 1 });
     sleepTl = gsap.timeline()
@@ -265,6 +269,7 @@ function animateMascot(svg) {
   const wake = () => {
     if (state !== "sleep") return;
     state = "waking";
+    dawn(svg);
     sleepTl.kill();
     zTl.pause();
     gsap.to(zs, { opacity: 0, duration: 0.2 });
@@ -293,6 +298,8 @@ function animateMascot(svg) {
   let petted = false;
   let loveTimer;
   let lastHeart = 0;
+  let heartCount = 0;
+  const BLOOM_EVERY = 2;
   // Rubbing fills a gauge (px moved) that drains when the hand slows down.
   const RUB_ENERGY = 100;
   const RUB_DRAIN = 50;
@@ -300,6 +307,8 @@ function animateMascot(svg) {
     const h = el("path", { d: "M 0 14 C -26 -4 -18 -26 0 -10 C 18 -26 26 -4 0 14 Z", opacity: 0 });
     hearts.append(h);
     const x = 170 + Math.random() * 230;
+    // Every other heart also leaves one made of cells on the page.
+    if (heartCount++ % BLOOM_EVERY === 0) heart();
     gsap.timeline({ onComplete: () => h.remove() })
       .fromTo(h, { x, y: 340, scale: 0.5, transformOrigin: "50% 50%" },
         { x: x + (Math.random() - 0.5) * 90, y: 150 - Math.random() * 60, scale: 1.3 + Math.random() * 0.8,
