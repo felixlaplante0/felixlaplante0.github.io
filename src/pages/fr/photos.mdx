@@ -3,8 +3,9 @@ layout: ../../layouts/Base.astro
 title: Photographie
 ---
 
+import { FLICKR_USER } from "astro:env/client";
 import Gallery from "../../components/Gallery.astro";
 
-Quelques photos que j’aime bien : surtout des insectes et des araignées vus de près, mais aussi des montagnes et des lieux découverts en voyage. Les autres sont sur [Flickr](https://www.flickr.com/photos/195532596@N02/).
+Quelques photos que j’aime bien : surtout des insectes et des araignées vus de près, mais aussi des montagnes et des lieux découverts en voyage. Les autres sont sur <a href={`https://www.flickr.com/photos/${FLICKR_USER}/`}>Flickr</a>.
 
 <Gallery />

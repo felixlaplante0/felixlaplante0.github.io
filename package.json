@@ -7,7 +7,7 @@
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "photos": "node scripts/photos.js"
+    "photos": "node --env-file-if-exists=.env scripts/photos.js"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -17,7 +17,8 @@
     "astro-icon": "^1.2.0",
     "gsap": "^3.15.1",
     "headroom.js": "^0.12.0",
-    "leaflet": "^1.9.4"
+    "leaflet": "^1.9.4",
+    "photoswipe": "^5.4.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

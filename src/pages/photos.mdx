@@ -3,8 +3,9 @@ layout: ../layouts/Base.astro
 title: Photography
 ---
 
+import { FLICKR_USER } from "astro:env/client";
 import Gallery from "../components/Gallery.astro";
 
-A few favourites, mostly insects and spiders seen up close, along with mountains and places I have travelled to. The rest is on [Flickr](https://www.flickr.com/photos/195532596@N02/).
+A few favourites, mostly insects and spiders seen up close, along with mountains and places I have travelled to. The rest is on <a href={`https://www.flickr.com/photos/${FLICKR_USER}/`}>Flickr</a>.
 
 <Gallery />

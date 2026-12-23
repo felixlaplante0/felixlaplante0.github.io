@@ -3,8 +3,10 @@
 import { existsSync } from "node:fs";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { setTimeout as wait } from "node:timers/promises";
-import { flickrUser, themes } from "../src/site.ts";
+import { themes } from "../src/site.ts";
 
+const { FLICKR_USER } = process.env;
+if (!FLICKR_USER) throw new Error("FLICKR_USER is not set");
 const data = "src/content/photos.json";
 const imagePath = (id) => `src/content/photos/${id}.jpg`;
 // A feed holds the 20 newest photos, and randomly misses some, so it is read several times.
@@ -18,7 +20,7 @@ async function get(url) {
 }
 
 async function readFeed(tag) {
-  const query = new URLSearchParams({ id: flickrUser, tags: tag, format: "json", nojsoncallback: "1" });
+  const query = new URLSearchParams({ id: FLICKR_USER, tags: tag, format: "json", nojsoncallback: "1" });
   const { items } = await (await get(`https://www.flickr.com/services/feeds/photos_public.gne?${query}`)).json();
   return items.map(({ title, link, media }) => ({
     id: link.match(/(\d+)\/$/)[1],

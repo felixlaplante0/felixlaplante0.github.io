@@ -423,54 +423,18 @@ thead { display: none; }
   }
 }
 
-.viewer {
-  color-scheme: dark;
-  width: 100vw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  box-sizing: border-box;
-  padding: 0;
-  border: 0;
-  background: rgb(10 13 19 / .96);
+.pswp { --pswp-bg: #0a0d13; }
+
+.pswp__caption {
+  position: absolute;
+  inset: auto 0 1rem;
+  text-align: center;
   color: #fff;
+  color-scheme: dark;
+  font-weight: 600;
 
-  figure {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .8rem;
-    height: 100%;
-    margin: 0;
-  }
-
-  img {
-    max-width: min(100vw, 1024px);
-    max-height: calc(100dvh - 7rem);
-  }
-
-  figcaption { font-weight: 600; }
-  figcaption a { margin-left: .8rem; color: var(--muted); font-weight: 400; }
-
-  button {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgb(10 13 19 / .55);
-    font-size: 1.3rem;
-  }
-
-  .previous, .next { top: calc(50% - 22px); }
-  .previous { left: .8rem; }
-  .next { right: .8rem; }
-  .close { right: .8rem; top: .8rem; }
+  a { margin-left: .8rem; color: var(--muted); font-weight: 400; }
 }
-
-body:has(.viewer[open]) { overflow: hidden; }
 
 .skip {
   position: fixed;

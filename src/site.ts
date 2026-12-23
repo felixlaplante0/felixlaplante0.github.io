@@ -18,8 +18,6 @@ export const socials = [
   { href: "https://www.linkedin.com/in/felix-laplante/", label: "LinkedIn", icon: "linkedin-line" },
 ];
 
-export const flickrUser = "195532596@N02";
-
 /** Photo sections, in page order, each filled from a Flickr tag. */
 export const themes = [
   { id: "macro", tag: "site-macro", en: "Macro", fr: "Macro" },

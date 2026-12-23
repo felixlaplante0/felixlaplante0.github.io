@@ -1,7 +1,8 @@
 ---
 import { getImage, Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import { flickrUser, themes } from "../site";
+import { FLICKR_USER } from "astro:env/client";
+import { themes } from "../site";
 import Icon from "./Icon.astro";
 
 const french = Astro.currentLocale === "fr";
@@ -14,9 +15,6 @@ const photos = await Promise.all(entries.map(async ({ id, data }) => ({
   full: (await getImage({ src: data.image, format: "webp", quality: 90 })).src,
 })));
 const byTheme = Map.groupBy(photos, (photo) => photo.theme);
-const labels = french
-  ? { close: "Fermer", previous: "Photo précédente", next: "Photo suivante", flickr: "Voir sur Flickr" }
-  : { close: "Close", previous: "Previous photo", next: "Next photo", flickr: "View on Flickr" };
 ---
 
 {themes.filter(({ id }) => byTheme.has(id)).map((theme) => (
@@ -24,7 +22,8 @@ const labels = french
     <h2>{french ? theme.fr : theme.en}</h2>
     <div class="gallery">
       {byTheme.get(theme.id)!.map(({ id, title, image, portrait, full }) => (
-        <a href={full} lang="en" class:list={{ portrait }} data-flickr={`https://www.flickr.com/photos/${flickrUser}/${id}/`} data-astro-prefetch="false">
+        <a href={full} lang="en" class:list={{ portrait }} data-pswp-width={image.width} data-pswp-height={image.height}
+          data-flickr={`https://www.flickr.com/photos/${FLICKR_USER}/${id}/`} data-astro-prefetch="false">
           <Image src={image} alt={title} widths={[480, 800, image.width]} sizes={portrait ? "(width < 46rem) 33vw, 14rem" : "(width < 30rem) 100vw, (width < 46rem) 50vw, 28rem"} />
           <span aria-hidden="true">{title}</span>
         </a>
@@ -33,49 +32,42 @@ const labels = french
   </section>
 ))}
 
-<dialog class="viewer" aria-label={french ? "Photo agrandie" : "Enlarged photo"}>
-  <figure>
-    <img alt="" lang="en" />
-    <figcaption><span lang="en"></span> <a>{labels.flickr}</a></figcaption>
-  </figure>
-  <button class="previous" aria-label={labels.previous}><Icon name="arrow-left-s-line" /></button>
-  <button class="next" aria-label={labels.next}><Icon name="arrow-right-s-line" /></button>
-  <button class="close" aria-label={labels.close}><Icon name="close-line" /></button>
-</dialog>
-
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(".gallery a")];
-  const viewer = document.querySelector<HTMLDialogElement>(".viewer")!;
-  const figure = viewer.querySelector("figure")!;
-  const image = viewer.querySelector("img")!;
-  const caption = viewer.querySelector("figcaption span")!;
-  const flickr = viewer.querySelector("a")!;
-  let current = 0;
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import "photoswipe/style.css";
 
-  const show = (index: number) => {
-    current = (index + links.length) % links.length;
-    const link = links[current];
-    const name = link.querySelector("img")!.alt;
-    image.src = link.href;
-    image.alt = name;
-    caption.textContent = name;
-    flickr.href = link.dataset.flickr!;
-  };
-
-  links.forEach((link, index) => link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    show(index);
-    viewer.showModal();
-  }));
-  viewer.querySelector(".previous")!.addEventListener("click", () => show(current - 1));
-  viewer.querySelector(".next")!.addEventListener("click", () => show(current + 1));
-  viewer.querySelector(".close")!.addEventListener("click", () => viewer.close());
-  figure.addEventListener("click", (event) => {
-    if (event.target === figure) viewer.close();
+  const french = document.documentElement.lang === "fr";
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "main",
+    children: ".gallery a",
+    pswpModule: () => import("photoswipe"),
+    padding: { top: 48, bottom: 56, left: 0, right: 0 },
+    bgOpacity: .96,
+    ...(french && {
+      closeTitle: "Fermer",
+      zoomTitle: "Zoomer",
+      arrowPrevTitle: "Photo précédente",
+      arrowNextTitle: "Photo suivante",
+      errorMsg: "Cette photo n’a pas pu être chargée.",
+    }),
   });
-  viewer.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") show(current - 1);
-    if (event.key === "ArrowRight") show(current + 1);
+  lightbox.on("uiRegister", () => {
+    lightbox.pswp!.ui!.registerElement({
+      name: "caption",
+      appendTo: "root",
+      onInit: (caption, pswp) => {
+        const title = document.createElement("span");
+        title.lang = "en";
+        const link = document.createElement("a");
+        link.textContent = french ? "Voir sur Flickr" : "View on Flickr";
+        caption.append(title, link);
+        pswp.on("change", () => {
+          const photo = pswp.currSlide!.data.element!;
+          title.textContent = photo.querySelector("img")!.alt;
+          link.href = photo.dataset.flickr!;
+        });
+      },
+    });
   });
+  lightbox.init();
 </script>
