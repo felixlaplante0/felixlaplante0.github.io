@@ -72,10 +72,10 @@ const url = getAbsoluteLocaleUrl(locale, path);
     <a class="skip" href="#content">{french ? "Aller au contenu" : "Skip to content"}</a>
     <header>
       <nav>
-        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="menu-line" /></button>
         <a href={getRelativeLocaleUrl(locale)} class="logo">
           <img src="/assets/logo.svg" alt={site} width="27" height="44" />
         </a>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Icon name="menu-line" class="open" /><Icon name="close-line" class="close" /></button>
         <div id="menu">
           <ul class="pages">
             {pages.map((page) => {
@@ -104,15 +104,32 @@ const url = getAbsoluteLocaleUrl(locale, path);
       <h1>{title}</h1>
       <slot />
     </main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} {site}</span>
+      <a href={getRelativeLocaleUrl(locale, "legal")}>{french ? "Mentions légales" : "Legal Notice"}</a>
+    </footer>
     <Life />
     <script>
       import Headroom from "headroom.js";
 
-      new Headroom(document.querySelector("header")!, { tolerance: 5 }).init();
+      const headroom = new Headroom(document.querySelector("header")!, { tolerance: 5 });
+      headroom.init();
 
-      const toggle = document.querySelector(".menu-toggle")!;
-      toggle.addEventListener("click", () => {
-        toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+      const toggle = document.querySelector<HTMLElement>(".menu-toggle")!;
+      const setMenu = (open: boolean) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) headroom.freeze();
+        else headroom.unfreeze();
+      };
+      const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+      toggle.addEventListener("click", () => setMenu(!isOpen()));
+      document.addEventListener("click", (event) => {
+        if (isOpen() && !(event.target as Element).closest("nav")) setMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !isOpen()) return;
+        setMenu(false);
+        toggle.focus();
       });
 
       const root = document.documentElement;

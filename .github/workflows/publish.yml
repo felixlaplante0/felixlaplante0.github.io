@@ -3,6 +3,8 @@ name: Publish
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,11 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # On a push, publish the committed photos if Flickr is unavailable.
+      # A scheduled run stops instead, which leaves the live site as it is.
+      - run: npm run photos
+        continue-on-error: ${{ github.event_name == 'push' }}
 
       - run: npm run build
 

@@ -1,6 +1,7 @@
 import { defineCollection, reference } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { themes } from "./site";
 
 const markdown = (dir: string) => glob({ pattern: "*.md", base: `src/content/${dir}` });
 
@@ -11,6 +12,14 @@ export const collections = {
       name: z.string(),
       url: z.url().optional(),
       me: z.boolean().default(false),
+    }),
+  }),
+  photos: defineCollection({
+    loader: file("src/content/photos.json"),
+    schema: ({ image }) => z.object({
+      title: z.string(),
+      theme: z.enum(themes.map(({ id }) => id)),
+      image: image(),
     }),
   }),
   publications: defineCollection({

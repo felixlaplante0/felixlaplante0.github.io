@@ -1,0 +1,81 @@
+---
+import { getImage, Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { flickrUser, themes } from "../site";
+import Icon from "./Icon.astro";
+
+const french = Astro.currentLocale === "fr";
+// Flickr ids increase over time, so this puts the newest first.
+const entries = (await getCollection("photos")).sort((a, b) => Number(b.id) - Number(a.id));
+const photos = await Promise.all(entries.map(async ({ id, data }) => ({
+  id,
+  ...data,
+  portrait: data.image.height > data.image.width,
+  full: (await getImage({ src: data.image, format: "webp", quality: 90 })).src,
+})));
+const byTheme = Map.groupBy(photos, (photo) => photo.theme);
+const labels = french
+  ? { close: "Fermer", previous: "Photo précédente", next: "Photo suivante", flickr: "Voir sur Flickr" }
+  : { close: "Close", previous: "Previous photo", next: "Next photo", flickr: "View on Flickr" };
+---
+
+{themes.filter(({ id }) => byTheme.has(id)).map((theme) => (
+  <section>
+    <h2>{french ? theme.fr : theme.en}</h2>
+    <div class="gallery">
+      {byTheme.get(theme.id)!.map(({ id, title, image, portrait, full }) => (
+        <a href={full} lang="en" class:list={{ portrait }} data-flickr={`https://www.flickr.com/photos/${flickrUser}/${id}/`} data-astro-prefetch="false">
+          <Image src={image} alt={title} widths={[480, 800, image.width]} sizes={portrait ? "(width < 46rem) 33vw, 14rem" : "(width < 30rem) 100vw, (width < 46rem) 50vw, 28rem"} />
+          <span aria-hidden="true">{title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+))}
+
+<dialog class="viewer" aria-label={french ? "Photo agrandie" : "Enlarged photo"}>
+  <figure>
+    <img alt="" lang="en" />
+    <figcaption><span lang="en"></span> <a>{labels.flickr}</a></figcaption>
+  </figure>
+  <button class="previous" aria-label={labels.previous}><Icon name="arrow-left-s-line" /></button>
+  <button class="next" aria-label={labels.next}><Icon name="arrow-right-s-line" /></button>
+  <button class="close" aria-label={labels.close}><Icon name="close-line" /></button>
+</dialog>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".gallery a")];
+  const viewer = document.querySelector<HTMLDialogElement>(".viewer")!;
+  const figure = viewer.querySelector("figure")!;
+  const image = viewer.querySelector("img")!;
+  const caption = viewer.querySelector("figcaption span")!;
+  const flickr = viewer.querySelector("a")!;
+  let current = 0;
+
+  const show = (index: number) => {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const name = link.querySelector("img")!.alt;
+    image.src = link.href;
+    image.alt = name;
+    caption.textContent = name;
+    flickr.href = link.dataset.flickr!;
+  };
+
+  links.forEach((link, index) => link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    show(index);
+    viewer.showModal();
+  }));
+  viewer.querySelector(".previous")!.addEventListener("click", () => show(current - 1));
+  viewer.querySelector(".next")!.addEventListener("click", () => show(current + 1));
+  viewer.querySelector(".close")!.addEventListener("click", () => viewer.close());
+  figure.addEventListener("click", (event) => {
+    if (event.target === figure) viewer.close();
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+</script>
