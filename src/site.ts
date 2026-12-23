@@ -26,4 +26,6 @@ export const themes = [
   { id: "nature", en: "Nature", fr: "Nature" },
   { id: "mountains", en: "Mountains", fr: "Montagne" },
   { id: "travel", en: "Travel", fr: "Voyages" },
+  { id: "urbex", en: "Urbex", fr: "Urbex" },
+  { id: "monochrome", en: "Black and white", fr: "Noir et blanc" },
 ];

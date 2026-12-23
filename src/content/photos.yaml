@@ -58,7 +58,7 @@
   image: ./photos/54902410741.jpg
 
 - id: "54770403332"
-  theme: travel
+  theme: urbex
   title: Former Soviet base
   titleFr: Ancienne base soviétique
   image: ./photos/54770403332.jpg
@@ -116,7 +116,7 @@
   image: ./photos/54398242792.jpg
 
 - id: "53895772326"
-  theme: nature
+  theme: monochrome
   title: Lone tree
   titleFr: Arbre solitaire
   image: ./photos/53895772326.jpg
@@ -176,7 +176,7 @@
   image: ./photos/53093553063.jpg
 
 - id: "53066836570"
-  theme: travel
+  theme: monochrome
   title: Leaking tank
   titleFr: Citerne qui fuit
   image: ./photos/53066836570.jpg
@@ -205,16 +205,33 @@
   titleFr: Araignée sauteuse sur des pétales roses
   image: ./photos/52971101022.jpg
 
+- id: "52966950499"
+  theme: macro
+  title: Aurèle
+  image: ./photos/52966950499.jpg
+
 - id: "52966355765"
   theme: macro
   title: Pierrette
   image: ./photos/52966355765.jpg
+
+- id: "52930087284"
+  theme: monochrome
+  title: Infrared waterfalls
+  titleFr: Cascades en infrarouge
+  image: ./photos/52930087284.jpg
 
 - id: "52927945435"
   theme: macro
   title: Lackey moth caterpillar
   titleFr: Chenille de livrée des arbres
   image: ./photos/52927945435.jpg
+
+- id: "52873110324"
+  theme: macro
+  title: Jumping spider in colour
+  titleFr: Araignée sauteuse en couleurs
+  image: ./photos/52873110324.jpg
 
 - id: "52872115474"
   theme: macro
@@ -227,6 +244,12 @@
   title: Soldier beetle
   titleFr: Téléphore
   image: ./photos/52870378480.jpg
+
+- id: "52803597927"
+  theme: macro
+  title: Jumping spider on pink
+  titleFr: Araignée sauteuse sur fond rose
+  image: ./photos/52803597927.jpg
 
 - id: "52716075460"
   theme: nature
@@ -251,11 +274,29 @@
   title: Hector
   image: ./photos/52619590796.jpg
 
+- id: "52559445590"
+  theme: urbex
+  title: Broken nature
+  titleFr: Nature brisée
+  image: ./photos/52559445590.jpg
+
+- id: "52557130563"
+  theme: urbex
+  title: Quarry in the fog
+  titleFr: Carrière dans la brume
+  image: ./photos/52557130563.jpg
+
 - id: "52553102554"
   theme: nature
   title: Robin
   titleFr: Rouge-gorge
   image: ./photos/52553102554.jpg
+
+- id: "52550637489"
+  theme: urbex
+  title: Desolate nature
+  titleFr: Nature désolée
+  image: ./photos/52550637489.jpg
 
 - id: "52494680626"
   theme: nature
@@ -281,11 +322,29 @@
   titleFr: Chenille de machaon
   image: ./photos/52341450238.jpg
 
+- id: "52336911696"
+  theme: macro
+  title: On the red carpet
+  titleFr: Sur le tapis rouge
+  image: ./photos/52336911696.jpg
+
+- id: "52325874350"
+  theme: macro
+  title: Shield bug nymph
+  titleFr: Jeune punaise
+  image: ./photos/52325874350.jpg
+
 - id: "52204980611"
   theme: macro
   title: Damselfly
   titleFr: Demoiselle
   image: ./photos/52204980611.jpg
+
+- id: "52168454799"
+  theme: monochrome
+  title: Ladybird in black and white
+  titleFr: Coccinelle en noir et blanc
+  image: ./photos/52168454799.jpg
 
 - id: "52164510132"
   theme: macro
@@ -299,8 +358,14 @@
   titleFr: Papillon citron
   image: ./photos/52158245735.jpg
 
+- id: "52149674710"
+  theme: monochrome
+  title: River in infrared
+  titleFr: Rivière en infrarouge
+  image: ./photos/52149674710.jpg
+
 - id: "52121931446"
-  theme: nature
+  theme: macro
   title: Nigella
   titleFr: Nigelle
   image: ./photos/52121931446.jpg
@@ -310,6 +375,18 @@
   title: Common blue
   titleFr: Azuré commun
   image: ./photos/52109000772.jpg
+
+- id: "52105381804"
+  theme: macro
+  title: White crab spider
+  titleFr: Araignée-crabe blanche
+  image: ./photos/52105381804.jpg
+
+- id: "52103578054"
+  theme: macro
+  title: Yellow ladybird
+  titleFr: Coccinelle jaune
+  image: ./photos/52103578054.jpg
 
 - id: "52091277201"
   theme: macro
