@@ -1,0 +1,330 @@
+# The id is the number in the photo's Flickr URL. Without titleFr, the title is used in both languages.
+- id: "55523783096"
+  theme: mountains
+  title: La Grave
+  image: ./photos/55523783096.jpg
+
+- id: "55522766472"
+  theme: mountains
+  title: Arsine torrent
+  titleFr: Torrent d’Arsine
+  image: ./photos/55522766472.jpg
+
+- id: "55461881435"
+  theme: travel
+  title: View from the Bastei
+  titleFr: Vue depuis la Bastei
+  image: ./photos/55461881435.jpg
+
+- id: "55461850716"
+  theme: nature
+  title: Saxon Switzerland forest
+  titleFr: Forêt de la Suisse saxonne
+  image: ./photos/55461850716.jpg
+
+- id: "55348501520"
+  theme: mountains
+  title: Summit of Illhorn
+  titleFr: Sommet de l’Illhorn
+  image: ./photos/55348501520.jpg
+
+- id: "55348239778"
+  theme: mountains
+  title: West Daubensee
+  titleFr: Daubensee, côté ouest
+  image: ./photos/55348239778.jpg
+
+- id: "55347148292"
+  theme: mountains
+  title: East Daubensee
+  titleFr: Daubensee, côté est
+  image: ./photos/55347148292.jpg
+
+- id: "55346929687"
+  theme: mountains
+  title: Oeschinensee
+  image: ./photos/55346929687.jpg
+
+- id: "54902646098"
+  theme: mountains
+  title: Green lake
+  titleFr: Lac vert
+  image: ./photos/54902646098.jpg
+
+- id: "54902410741"
+  theme: mountains
+  title: Path to Montenvers
+  titleFr: Chemin du Montenvers
+  image: ./photos/54902410741.jpg
+
+- id: "54770403332"
+  theme: travel
+  title: Former Soviet base
+  titleFr: Ancienne base soviétique
+  image: ./photos/54770403332.jpg
+
+- id: "54769089850"
+  theme: travel
+  title: Halászbástya statue
+  titleFr: Statue du Halászbástya
+  image: ./photos/54769089850.jpg
+
+- id: "54768971030"
+  theme: travel
+  title: Atomic bike
+  titleFr: Vélo atomique
+  image: ./photos/54768971030.jpg
+
+- id: "54768621236"
+  theme: travel
+  title: Yellow tram
+  titleFr: Tramway jaune
+  image: ./photos/54768621236.jpg
+
+- id: "54767795812"
+  theme: travel
+  title: Vienna flower house
+  titleFr: Maison fleurie à Vienne
+  image: ./photos/54767795812.jpg
+
+- id: "54767783602"
+  theme: travel
+  title: Buda funicular
+  titleFr: Funiculaire de Buda
+  image: ./photos/54767783602.jpg
+
+- id: "54750602289"
+  theme: travel
+  title: Budapest Parliament
+  titleFr: Parlement de Budapest
+  image: ./photos/54750602289.jpg
+
+- id: "54486268297"
+  theme: macro
+  title: Philippina
+  image: ./photos/54486268297.jpg
+
+- id: "54399460428"
+  theme: travel
+  title: Saint-Aignan church
+  titleFr: Église Saint-Aignan
+  image: ./photos/54399460428.jpg
+
+- id: "54398242792"
+  theme: travel
+  title: Maison Picassiette
+  image: ./photos/54398242792.jpg
+
+- id: "53895772326"
+  theme: nature
+  title: Lone tree
+  titleFr: Arbre solitaire
+  image: ./photos/53895772326.jpg
+
+- id: "53848510106"
+  theme: macro
+  title: Bee beetle
+  titleFr: Trichie
+  image: ./photos/53848510106.jpg
+
+- id: "53810845744"
+  theme: travel
+  title: Burano collage
+  titleFr: Collage de Burano
+  image: ./photos/53810845744.jpg
+
+- id: "53651025540"
+  theme: macro
+  title: Jumping spider on a dandelion
+  titleFr: Araignée sauteuse sur un pissenlit
+  image: ./photos/53651025540.jpg
+
+- id: "53420018018"
+  theme: nature
+  title: Lone tree at dusk
+  titleFr: Arbre solitaire au crépuscule
+  image: ./photos/53420018018.jpg
+
+- id: "53178277776"
+  theme: macro
+  title: Praying mantis
+  titleFr: Mante religieuse
+  image: ./photos/53178277776.jpg
+
+- id: "53158990341"
+  theme: macro
+  title: Jumping spider on red petals
+  titleFr: Araignée sauteuse sur des pétales rouges
+  image: ./photos/53158990341.jpg
+
+- id: "53130697904"
+  theme: macro
+  title: Yellow sac spider
+  titleFr: Chiracanthe
+  image: ./photos/53130697904.jpg
+
+- id: "53128037780"
+  theme: travel
+  title: Napoleon III apartments
+  titleFr: Appartements Napoléon III
+  image: ./photos/53128037780.jpg
+
+- id: "53093553063"
+  theme: macro
+  title: Striped shield bug
+  titleFr: Punaise arlequin
+  image: ./photos/53093553063.jpg
+
+- id: "53066836570"
+  theme: travel
+  title: Leaking tank
+  titleFr: Citerne qui fuit
+  image: ./photos/53066836570.jpg
+
+- id: "53026916325"
+  theme: macro
+  title: Longhorn beetle on yarrow
+  titleFr: Longicorne sur une achillée
+  image: ./photos/53026916325.jpg
+
+- id: "53022487347"
+  theme: nature
+  title: Red squirrel
+  titleFr: Écureuil roux
+  image: ./photos/53022487347.jpg
+
+- id: "53021299003"
+  theme: macro
+  title: Glasswing butterfly
+  titleFr: Papillon aux ailes de verre
+  image: ./photos/53021299003.jpg
+
+- id: "52971101022"
+  theme: macro
+  title: Jumping spider on pink petals
+  titleFr: Araignée sauteuse sur des pétales roses
+  image: ./photos/52971101022.jpg
+
+- id: "52966355765"
+  theme: macro
+  title: Pierrette
+  image: ./photos/52966355765.jpg
+
+- id: "52927945435"
+  theme: macro
+  title: Lackey moth caterpillar
+  titleFr: Chenille de livrée des arbres
+  image: ./photos/52927945435.jpg
+
+- id: "52872115474"
+  theme: macro
+  title: Cucumber spider
+  titleFr: Araignée concombre
+  image: ./photos/52872115474.jpg
+
+- id: "52870378480"
+  theme: macro
+  title: Soldier beetle
+  titleFr: Téléphore
+  image: ./photos/52870378480.jpg
+
+- id: "52716075460"
+  theme: nature
+  title: Starling on love locks
+  titleFr: Étourneau sur des cadenas d’amour
+  image: ./photos/52716075460.jpg
+
+- id: "52681262858"
+  theme: nature
+  title: Great tit
+  titleFr: Mésange charbonnière
+  image: ./photos/52681262858.jpg
+
+- id: "52680764876"
+  theme: nature
+  title: Ring-necked parakeet
+  titleFr: Perruche à collier
+  image: ./photos/52680764876.jpg
+
+- id: "52619590796"
+  theme: macro
+  title: Hector
+  image: ./photos/52619590796.jpg
+
+- id: "52553102554"
+  theme: nature
+  title: Robin
+  titleFr: Rouge-gorge
+  image: ./photos/52553102554.jpg
+
+- id: "52494680626"
+  theme: nature
+  title: Grey heron
+  titleFr: Héron cendré
+  image: ./photos/52494680626.jpg
+
+- id: "52431790036"
+  theme: macro
+  title: Paper wasp
+  titleFr: Guêpe poliste
+  image: ./photos/52431790036.jpg
+
+- id: "52409368529"
+  theme: nature
+  title: Calico cat
+  titleFr: Chat calico
+  image: ./photos/52409368529.jpg
+
+- id: "52341450238"
+  theme: macro
+  title: Swallowtail caterpillar
+  titleFr: Chenille de machaon
+  image: ./photos/52341450238.jpg
+
+- id: "52204980611"
+  theme: macro
+  title: Damselfly
+  titleFr: Demoiselle
+  image: ./photos/52204980611.jpg
+
+- id: "52164510132"
+  theme: macro
+  title: Sand wasp
+  titleFr: Ammophile
+  image: ./photos/52164510132.jpg
+
+- id: "52158245735"
+  theme: macro
+  title: Brimstone butterfly
+  titleFr: Papillon citron
+  image: ./photos/52158245735.jpg
+
+- id: "52121931446"
+  theme: nature
+  title: Nigella
+  titleFr: Nigelle
+  image: ./photos/52121931446.jpg
+
+- id: "52109000772"
+  theme: macro
+  title: Common blue
+  titleFr: Azuré commun
+  image: ./photos/52109000772.jpg
+
+- id: "52091277201"
+  theme: macro
+  title: Bee on an osteospermum
+  titleFr: Abeille sur un ostéospermum
+  image: ./photos/52091277201.jpg
+
+- id: "52062632235"
+  theme: macro
+  title: Ant on a red flower
+  titleFr: Fourmi sur une fleur rouge
+  image: ./photos/52062632235.jpg
+
+- id: "52050275698"
+  theme: macro
+  title: Green bush-cricket
+  titleFr: Grande sauterelle verte
+  image: ./photos/52050275698.jpg

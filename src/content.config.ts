@@ -15,9 +15,10 @@ export const collections = {
     }),
   }),
   photos: defineCollection({
-    loader: file("src/content/photos.json"),
+    loader: file("src/content/photos.yaml"),
     schema: ({ image }) => z.object({
       title: z.string(),
+      titleFr: z.string().optional(),
       theme: z.enum(themes.map(({ id }) => id)),
       image: image(),
     }),

@@ -18,10 +18,12 @@ export const socials = [
   { href: "https://www.linkedin.com/in/felix-laplante/", label: "LinkedIn", icon: "linkedin-line" },
 ];
 
-/** Photo sections, in page order, each filled from a Flickr tag. */
+export const flickr = "https://www.flickr.com/photos/195532596@N02/";
+
+/** Photo sections, in page order. */
 export const themes = [
-  { id: "macro", tag: "site-macro", en: "Macro", fr: "Macro" },
-  { id: "nature", tag: "site-nature", en: "Nature", fr: "Nature" },
-  { id: "mountains", tag: "site-montagne", en: "Mountains", fr: "Montagne" },
-  { id: "travel", tag: "site-voyages", en: "Travel", fr: "Voyages" },
+  { id: "macro", en: "Macro", fr: "Macro" },
+  { id: "nature", en: "Nature", fr: "Nature" },
+  { id: "mountains", en: "Mountains", fr: "Montagne" },
+  { id: "travel", en: "Travel", fr: "Voyages" },
 ];

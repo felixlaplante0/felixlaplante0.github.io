@@ -1,8 +1,7 @@
 ---
 import { getImage, Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import { FLICKR_USER } from "astro:env/client";
-import { themes } from "../site";
+import { flickr, themes } from "../site";
 import Icon from "./Icon.astro";
 
 const french = Astro.currentLocale === "fr";
@@ -11,8 +10,9 @@ const entries = (await getCollection("photos")).sort((a, b) => Number(b.id) - Nu
 const photos = await Promise.all(entries.map(async ({ id, data }) => ({
   id,
   ...data,
+  title: french ? data.titleFr ?? data.title : data.title,
   portrait: data.image.height > data.image.width,
-  full: (await getImage({ src: data.image, format: "webp", quality: 90 })).src,
+  screen: await getImage({ src: data.image, width: Math.min(data.image.width, 2048), format: "jpg", quality: 85 }),
 })));
 const byTheme = Map.groupBy(photos, (photo) => photo.theme);
 ---
@@ -21,10 +21,11 @@ const byTheme = Map.groupBy(photos, (photo) => photo.theme);
   <section>
     <h2>{french ? theme.fr : theme.en}</h2>
     <div class="gallery">
-      {byTheme.get(theme.id)!.map(({ id, title, image, portrait, full }) => (
-        <a href={full} lang="en" class:list={{ portrait }} data-pswp-width={image.width} data-pswp-height={image.height}
-          data-flickr={`https://www.flickr.com/photos/${FLICKR_USER}/${id}/`} data-astro-prefetch="false">
-          <Image src={image} alt={title} widths={[480, 800, image.width]} sizes={portrait ? "(width < 46rem) 33vw, 14rem" : "(width < 30rem) 100vw, (width < 46rem) 50vw, 28rem"} />
+      {byTheme.get(theme.id)!.map(({ id, title, image, portrait, screen }) => (
+        <a href={image.src} class:list={{ portrait }} data-pswp-width={image.width} data-pswp-height={image.height}
+          data-pswp-srcset={`${screen.src} ${screen.attributes.width}w, ${image.src} ${image.width}w`}
+          data-flickr={`${flickr}${id}/`} data-astro-prefetch="false">
+          <Image src={image} alt={title} width={Math.min(image.width, 1200)} widths={[480, 800, 1200]} sizes={portrait ? "(width < 46rem) 33vw, 14rem" : "(width < 30rem) 100vw, (width < 46rem) 50vw, 28rem"} />
           <span aria-hidden="true">{title}</span>
         </a>
       ))}
@@ -57,7 +58,6 @@ const byTheme = Map.groupBy(photos, (photo) => photo.theme);
       appendTo: "root",
       onInit: (caption, pswp) => {
         const title = document.createElement("span");
-        title.lang = "en";
         const link = document.createElement("a");
         link.textContent = french ? "Voir sur Flickr" : "View on Flickr";
         caption.append(title, link);

@@ -3,8 +3,6 @@ name: Publish
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,10 +16,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      FLICKR_USER: ${{ vars.FLICKR_USER }}
     steps:
       - uses: actions/checkout@v7
 
@@ -32,23 +26,7 @@ jobs:
 
       - run: npm ci
 
-      # On a push, publish the committed photos if Flickr is unavailable.
-      # A scheduled run stops instead, which leaves the live site as it is.
-      - id: photos
-        run: npm run photos
-        continue-on-error: ${{ github.event_name == 'push' }}
-
       - run: npm run build
-
-      - name: Commit photo changes
-        if: steps.photos.outcome == 'success'
-        run: |
-          git add src/content/photos src/content/photos.json
-          git diff --cached --quiet && exit
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update photos from Flickr"
-          git push
 
       - uses: actions/upload-pages-artifact@v5
         with:

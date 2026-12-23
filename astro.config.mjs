@@ -1,4 +1,4 @@
-import { defineConfig, envField, fontProviders } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
@@ -10,9 +10,6 @@ export default defineConfig({
   i18n: {
     defaultLocale: "en",
     locales: ["en", "fr"],
-  },
-  env: {
-    schema: { FLICKR_USER: envField.string({ context: "client", access: "public" }) },
   },
   integrations: [mdx(), icon(), sitemap()],
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },

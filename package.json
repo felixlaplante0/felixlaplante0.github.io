@@ -6,8 +6,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview",
-    "photos": "node --env-file-if-exists=.env scripts/photos.js"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
